@@ -1,4 +1,4 @@
-const CACHE_NAME = 'calc-v17';
+const CACHE_NAME = 'calc-v18';
 const urlsToCache = [
   '/Calculator/',
   '/Calculator/index.html',
