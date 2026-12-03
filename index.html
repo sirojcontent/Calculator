@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="1.1">
+<meta name="app-version" content="1.2">
 <title>Калкулятор</title>
 <style>
 :root{--bg:#000;--key:#2b2b2b;--op:#595959;--acc:#fb9020;--tx:#fff;--mut:#9a9a9a;--line:#333}
@@ -19,7 +19,7 @@ section.on{display:flex}
 .disp{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-end;padding:8px 8px 16px;overflow:hidden;word-break:break-all}
 .expr{font-size:26px;color:var(--mut);min-height:34px;text-align:right}
 .res{font-size:56px;font-weight:300;text-align:right}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding-bottom:10px;direction:ltr}
 .grid button,.pad button{aspect-ratio:1;border:0;border-radius:50%;background:var(--key);color:var(--tx);font-size:30px}
 .grid button:active,.pad button:active{filter:brightness(1.5)}
 .grid .o{background:var(--op)}.grid .e{background:var(--acc)}
@@ -29,7 +29,7 @@ section.on{display:flex}
 .row.act .v{color:var(--tx);border-right:2px solid var(--acc)}
 .st{font-size:13px;color:var(--mut);padding:12px 4px;text-align:center}
 .st.bad{color:#ff8a80}
-.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:8px 0 8px}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:8px 0 8px;direction:ltr}
 .pad button{aspect-ratio:1.7;border-radius:40px;font-size:26px}
 .pad .w{background:var(--op);font-size:20px}
 select.cat{width:100%;background:#1c1c1c;color:var(--tx);border:0;border-radius:12px;padding:12px;font-size:16px;margin-bottom:4px}
@@ -56,9 +56,9 @@ select.cat{width:100%;background:#1c1c1c;color:var(--tx);border:0;border-radius:
 .nosel,.nosel *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.nosel input{-webkit-user-select:text;user-select:text}
 .sw{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.4}.sw input{width:22px;height:22px;margin-top:2px;accent-color:#fb9020;flex:none}
 .dec .rOnly{display:none}.force-only{display:none}.force .force-only{display:block}.force .vt,.force #lock{display:none}
-.top{display:flex;justify-content:space-between;align-items:center;padding:0 0 4px}.top button{border:0;border-radius:20px;background:#1c1c1c;color:var(--tx);font-size:18px;padding:8px 18px;cursor:pointer}
+.top{display:flex;justify-content:space-between;align-items:center;padding:0 0 4px;gap:8px}.top button{border:0;border-radius:20px;background:#1c1c1c;color:var(--tx);font-size:16px;padding:8px 14px;cursor:pointer;display:flex;align-items:center;gap:6px}
 .mode{align-self:flex-start;font-size:15px;color:var(--mut)}
-.sci{display:none;grid-template-columns:repeat(5,1fr);gap:8px;padding-bottom:10px}.sci.on{display:grid}
+.sci{display:none;grid-template-columns:repeat(5,1fr);gap:8px;padding-bottom:10px;direction:ltr}.sci.on{display:grid}
 .sci button{border:0;border-radius:26px;background:#1c1c1c;color:var(--tx);font-size:18px;padding:12px 0}.sci button.act{background:var(--acc);color:#000}
 #calc.sc .grid button{aspect-ratio:1.5;border-radius:40px;font-size:26px}
 .grid button.fx{font-size:19px}
@@ -69,7 +69,7 @@ select.cat{width:100%;background:#1c1c1c;color:var(--tx);border:0;border-radius:
 .lb{color:var(--mut);font-size:14px;margin-top:10px}
 .rs{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 4px;border-bottom:1px solid var(--line);text-align:left}.rs b{font-size:20px;font-weight:500;text-align:right;white-space:nowrap}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9999;display:none;align-items:center;justify-content:center;padding:20px}.modal.on{display:flex}
-.update-box{background:#1c1c1c;border-radius:20px;padding:24px;max-width:320px;width:100%;text-align:center}
+.update-box{background:#1c1c1c;border-radius:20px;padding:24px;max-width:340px;width:100%;text-align:center}
 .update-box h3{margin-top:0;font-size:20px}.update-box p,.update-box li{color:var(--mut);font-size:14px;line-height:1.5}
 .update-box ul{text-align:left;padding-left:20px;margin:0 0 16px}
 .update-box button{width:100%;padding:12px;border:0;border-radius:14px;background:var(--acc);color:#000;font-size:16px;font-weight:500;cursor:pointer}
@@ -83,6 +83,17 @@ select.cat{width:100%;background:#1c1c1c;color:var(--tx);border:0;border-radius:
 #viewer .vb{flex:1;display:flex;align-items:center;justify-content:center;width:100%;min-height:0}
 #viewer img,#viewer video{max-width:100%;max-height:100%}
 #viewer audio{width:100%}
+
+/* Language Picker Modal (Matching Screenshot) */
+.lang-sheet{background:#fff;color:#111;border-radius:22px;max-width:380px;width:100%;max-height:82vh;overflow-y:auto;padding:6px 0;box-shadow:0 20px 45px rgba(0,0,0,.6)}
+.lang-item{display:flex;align-items:center;justify-content:space-between;padding:15px 20px;border-bottom:1px solid #ececec;cursor:pointer;font-size:18px;font-weight:400;transition:background .15s}
+.lang-item:last-child{border-bottom:0}
+.lang-item:active{background:#f3f4f6}
+.lang-left{display:flex;align-items:center;gap:14px}
+.lang-flag{font-size:24px;line-height:1}
+.lang-radio{width:22px;height:22px;border-radius:50%;border:2px solid #757575;display:flex;align-items:center;justify-content:center;flex:none}
+.lang-item.on .lang-radio{border-color:#2563eb}
+.lang-item.on .lang-radio::after{content:"";width:11px;height:11px;border-radius:50%;background:#2563eb}
 </style>
 <link rel="manifest" href="manifest.json"></head>
 <script>
@@ -92,14 +103,18 @@ select.cat{width:100%;background:#1c1c1c;color:var(--tx);border:0;border-radius:
 </script>
 <body>
 <nav>
-<button class="on" data-t="calc">Калкулятор</button>
-<button data-t="cur">Асъор</button>
-<button data-t="unit">Воҳидҳо</button>
-<button data-t="work">Корӣ</button>
+<button class="on" data-t="calc" id="nav_calc">Калкулятор</button>
+<button data-t="cur" id="nav_cur">Асъор</button>
+<button data-t="unit" id="nav_unit">Воҳидҳо</button>
+<button data-t="work" id="nav_work">Корӣ</button>
 </nav>
 
 <section id="calc" class="on">
-<div class="top"><button id="nbtn" aria-label="Навсозиҳо">🔔<span id="badge"></span></button><button id="hbtn" aria-label="Таърих">🕘</button></div>
+<div class="top">
+  <button id="nbtn" aria-label="Навсозиҳо">🔔<span id="badge"></span></button>
+  <button id="langBtn" aria-label="Забон"><span id="curLangFlag">🇹🇯</span> <span id="curLangName" style="font-size:14px">Тоҷикӣ</span> <span style="font-size:11px;opacity:.7">▼</span></button>
+  <button id="hbtn" aria-label="Таърих">🕘</button>
+</div>
 <div id="hist"></div>
 <div class="disp"><div class="mode" id="mode"></div><div class="expr" id="expr"></div><div class="res" id="res">0</div></div>
 <div class="sci" id="sci"></div>
@@ -130,32 +145,37 @@ select.cat{width:100%;background:#1c1c1c;color:var(--tx);border:0;border-radius:
 <div class="form" id="wf"></div>
 <div id="wr"></div>
 <div class="sp"></div>
-<div class="st">Ставкаҳои андоз ва НДС-ро аз қонуни амалкунанда санҷед, онҳо тағйир мешаванд.</div>
+<div class="st" id="workNote">Ставкаҳои андоз ва НДС-ро аз қонуни амалкунанда санҷед, онҳо тағйир мешаванд.</div>
 </section>
 
-<div class="brand">Боэътимод Гурух</div>
+<div class="brand" id="brandTxt">Боэътимод Гурух</div>
 
-<div id="update-modal" class="modal"><div class="update-box"><h3>Навсозии нав мавҷуд аст</h3><p>Барои кор кардани хусусиятҳои нав барномаро навсозӣ кунед.</p><button id="update-btn">Навсозӣ</button></div></div>
-<div id="notes-modal" class="modal"><div class="update-box"><h3 style="color:#ff9800">🔔 Навсозиҳо</h3><ul id="nlist"></ul><button id="nclose">Фаҳмидам</button></div></div>
+<!-- Равзанаи интихоби забон -->
+<div id="lang-modal" class="modal">
+  <div class="lang-sheet" id="langList"></div>
+</div>
+
+<div id="update-modal" class="modal"><div class="update-box"><h3 id="updTitle">Навсозии нав мавҷуд аст</h3><p id="updDesc">Барои кор кардани хусусиятҳои нав барномаро навсозӣ кунед.</p><button id="update-btn">Навсозӣ</button></div></div>
+<div id="notes-modal" class="modal"><div class="update-box"><h3 style="color:#ff9800" id="notesTitle">🔔 Навсозиҳо</h3><ul id="nlist"></ul><button id="nclose">Фаҳмидам</button></div></div>
 <div id="shield">Боэътимод Гурух</div>
 <div id="vault"><div class="vw">
- <div class="vh"><h2>Сейф</h2><button class="pill" id="lock">Қулф кардан</button></div>
- <div class="vt"><button class="on" data-p="vf">Файлҳо</button><button data-p="vs">Танзимот</button></div>
+ <div class="vh"><h2 id="vTitle">Сейф</h2><button class="pill" id="lock">Қулф кардан</button></div>
+ <div class="vt"><button class="on" data-p="vf" id="vtFiles">Файлҳо</button><button data-p="vs" id="vtSet">Танзимот</button></div>
  <div class="vp on" id="vf">
   <div id="vwarn"></div>
   <div class="st" id="vstat" style="text-align:left;padding:4px 2px"></div>
   <div class="cats" id="cats"></div>
   <button class="pill a" id="addb" style="width:100%;margin-bottom:6px">+ Илова кардани файл</button>
-  <p class="st" style="text-align:left;padding:2px 2px 8px">Файли аслӣ дар галерея мемонад, онро худатон нест кунед.</p>
+  <p class="st" id="vOrigNote" style="text-align:left;padding:2px 2px 8px">Файли аслӣ дар галерея мемонад, онро худатон нест кунед.</p>
   <input type="file" id="fin" multiple style="display:none">
   <div id="flist"></div>
  </div>
  <div class="vp" id="vs">
-  <div class="warn force-only">Рамзи аввала (1234) умумӣ аст. Лутфан ҳозир рамзи худатонро муқаррар кунед, баъд сейф кушода мешавад.</div>
-  <h3 style="font-weight:500">Ҳифзи экран</h3>
-  <label class="sw"><input type="checkbox" id="shc"><span>Ҳангоми баромадан аз барнома ё кушодани рӯйхати барномаҳо экран пӯшида мешавад. Нусхабардорӣ ва менюи нигоҳдорӣ манъ мешавад. Ин дар тамоми барнома (калкулятор, асъор, воҳидҳо ва сейф) кор мекунад.</span></label>
-  <p class="st" style="text-align:left">Дар барномаи Android (APK) скриншот ва сабти экран манъ аст. Дар браузер (сайт) манъ карда намешавад.</p>
-  <h3 style="font-weight:500">Иваз кардани рамз</h3>
+  <div class="warn force-only" id="vForceWarn">Рамзи аввала (1234) умумӣ аст. Лутфан ҳозир рамзи худатонро муқаррар кунед, баъд сейф кушода мешавад.</div>
+  <h3 style="font-weight:500" id="vShieldH">Ҳифзи экран</h3>
+  <label class="sw"><input type="checkbox" id="shc"><span id="vShieldDesc">Ҳангоми баромадан аз барнома ё кушодани рӯйхати барномаҳо экран пӯшида мешавад. Нусхабардорӣ ва менюи нигоҳдорӣ манъ мешавад. Ин дар тамоми барнома (калкулятор, асъор, воҳидҳо ва сейф) кор мекунад.</span></label>
+  <p class="st" id="vApkNote" style="text-align:left">Дар барномаи Android (APK) скриншот ва сабти экран манъ аст. Дар браузер (сайт) манъ карда намешавад.</p>
+  <h3 style="font-weight:500" id="vChgH">Иваз кардани рамз</h3>
   <div class="form">
    <input type="password" inputmode="numeric" id="oc" placeholder="Рамзи ҳозира">
    <input type="password" inputmode="numeric" id="nc" placeholder="Рамзи нав (4–8 рақам)">
@@ -164,20 +184,20 @@ select.cat{width:100%;background:#1c1c1c;color:var(--tx);border:0;border-radius:
   <div class="msg" id="cm"></div>
   <button class="pill a" id="chg">Захира кардан</button>
   <div class="rOnly">
-   <h3 style="font-weight:500;margin-top:26px">Сейфи қалбакӣ</h3>
-   <p class="st" style="text-align:left">Рамзи дуюм сейфи алоҳидаи холиро мекушояд. Агар касе шуморо маҷбур кунад, ин рамзро нишон диҳед. Сейфи аслӣ пинҳон мемонад.</p>
+   <h3 style="font-weight:500;margin-top:26px" id="vDecH">Сейфи қалбакӣ</h3>
+   <p class="st" id="vDecDesc" style="text-align:left">Рамзи дуюм сейфи алоҳидаи холиро мекушояд. Агар касе шуморо маҷбур кунад, ин рамзро нишон диҳед. Сейфи аслӣ пинҳон мемонад.</p>
    <div class="form"><input type="password" inputmode="numeric" id="dc" placeholder="Рамзи сейфи қалбакӣ (4–8 рақам)"></div>
    <div class="msg" id="dm"></div>
    <button class="pill" id="dgo">Сохтан ё иваз кардан</button>
-   <h3 style="font-weight:500;margin-top:26px">Нусхаи эҳтиётӣ</h3>
-   <p class="st" style="text-align:left">Файли рамзгузоришуда сохта мешавад. Онро дар ҷои бехатар нигоҳ доред (масалан, Google Drive ё компютер). Барои барқарорсозӣ рамзи он вақтро лозим мешавад.</p>
+   <h3 style="font-weight:500;margin-top:26px" id="vBkH">Нусхаи эҳтиётӣ</h3>
+   <p class="st" id="vBkDesc" style="text-align:left">Файли рамзгузоришуда сохта мешавад. Онро дар ҷои бехатар нигоҳ доред (масалан, Google Drive ё компютер). Барои барқарорсозӣ рамзи он вақтро лозим мешавад.</p>
    <button class="pill" id="bkb">Нусха сохтан</button>
    <div class="form"><input type="password" inputmode="numeric" id="bc" placeholder="Рамзи нусха барои барқарорсозӣ"></div>
    <button class="pill" id="rsb">Аз файл барқарор кардан</button>
    <input type="file" id="rin" accept=".cvb" style="display:none">
    <div class="msg" id="bm"></div>
   </div>
-  <p class="st" style="text-align:left">Сейфро кушодан: дар калкулятор рамзро нависед ва «=» пахш кунед. Рамзи аввала: 1234. Онро ҳатман иваз кунед. Агар рамзро фаромӯш кунед, файлҳоро барқарор кардан мумкин нест.</p>
+  <p class="st" id="vHelpNote" style="text-align:left">Сейфро кушодан: дар калкулятор рамзро нависед ва «=» пахш кунед. Рамзи аввала: 1234. Онро ҳатман иваз кунед. Агар рамзро фаромӯш кунед, файлҳоро барқарор кардан мумкин нест.</p>
   <p class="st" style="text-align:left" id="sinfo"></p>
  </div>
 </div></div>
@@ -188,6 +208,574 @@ select.cat{width:100%;background:#1c1c1c;color:var(--tx);border:0;border-radius:
 <script>
 const $=id=>document.getElementById(id);
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+
+/* ---------- LANGUAGES & I18N (9 LANGUAGES FROM SCREENSHOT) ---------- */
+const LANGS=[
+  {code:'tg',flag:'🇹🇯',name:'Тоҷикӣ',dir:'ltr',locale:'tg-TJ'},
+  {code:'ru',flag:'🇷🇺',name:'Русский',dir:'ltr',locale:'ru-RU'},
+  {code:'uz',flag:'🇺🇿',name:"O'zbekcha",dir:'ltr',locale:'uz-UZ'},
+  {code:'prs',flag:'🇦🇫',name:'دری (افغانستان)',dir:'rtl',locale:'fa-AF'},
+  {code:'fa',flag:'🇮🇷',name:'فارسی (ایران)',dir:'rtl',locale:'fa-IR'},
+  {code:'en',flag:'🇬🇧',name:'English',dir:'ltr',locale:'en-US'},
+  {code:'zh',flag:'🇨🇳',name:'中文',dir:'ltr',locale:'zh-CN'},
+  {code:'ky',flag:'🇰🇬',name:'Кыргызча',dir:'ltr',locale:'ky-KG'},
+  {code:'kk',flag:'🇰🇿',name:'Қазақша',dir:'ltr',locale:'kk-KZ'}
+];
+
+const I18N={
+  tg:{
+    title:'Калкулятор',brand:'Боэътимод Гурух',
+    nav:['Калкулятор','Асъор','Воҳидҳо','Корӣ'],
+    histClear:'Тоза кардан',histEmpty:'Таърих холӣ аст.',
+    srcM:'Бозор',srcN:'Бонки миллӣ',loading:'Боргирӣ...',updating:'Навсозӣ...',
+    stNbtOk:'Нархи расмии Бонки миллии Тоҷикистон',stNbtDate:' · сана: ',
+    stNbtCached:'Нав нашуд. Нархи захирашудаи Бонки миллӣ',stNbtFail:'Нархи Бонки миллӣ дастрас нашуд. Нархи бозор нишон дода мешавад.',
+    stMktOk:'Нархи бозор · навсозӣ шуд: ',stMktCur:' асъор',
+    stMktCached:'Интернет нест. Нархи охирин нишон дода мешавад.',stMktNone:'Интернет нест ва нархи захирашуда вуҷуд надорад. Бо интернет кушоед.',
+    uCats:['Дарозӣ','Вазн','Масоҳат','Ҳаҷм','Ҳарорат'],
+    uUnits:{
+      'мм':'мм','см':'см','м':'м','км':'км','дюйм':'дюйм','фут':'фут','мил':'мил',
+      'г':'г','кг':'кг','тонна':'тонна','фунт':'фунт','унсия':'унсия',
+      'м²':'м²','км²':'км²','га':'га','сотих':'сотих','акр':'акр',
+      'мл':'мл','литр':'литр','м³':'м³','галлон':'галлон',
+      '°C':'°C','°F':'°F','K':'K'
+    },
+    wTools:[
+      {n:'Фоиз: X% аз Y',f:['Фоиз (%)','Адад'],r:['Натиҷа']},
+      {n:'Афзоиш ё кам шудан (%)',f:['Қимати аввал','Қимати нав'],r:['Тағйирёбӣ (%)']},
+      {n:'Тахфиф',f:['Нарх','Тахфиф (%)'],r:['Нархи нав','Сарфа']},
+      {n:'Андоз (НДС)',f:['Маблағ','Ставка (%)'],r:['Андоз болои маблағ','Маблағ бо андоз','Андози дохили маблағ','Маблағ бе андоз']},
+      {n:'Маош (холис)',f:['Маоши умумӣ','Андоз (%)','Ушри дигар (%)'],r:['Ҷамъи ушр','Маоши холис']},
+      {n:'Қарз (пардохти баробар)',f:['Маблағи қарз','Фоизи солона (%)','Мӯҳлат (моҳ)'],r:['Пардохти моҳона','Ҷамъи пардохт','Зиёдатӣ (фоиз)']}
+    ],
+    workNote:'Ставкаҳои андоз ва НДС-ро аз қонуни амалкунанда санҷед, онҳо тағйир мешаванд.',
+    updTitle:'Навсозии нав мавҷуд аст',updDesc:'Барои кор кардани хусусиятҳои нав барномаро навсозӣ кунед.',updBtn:'Навсозӣ',
+    notesTitle:'🔔 Навсозиҳо',notesClose:'Фаҳмидам',
+    vTitle:'Сейф',vLock:'Қулф кардан',vtFiles:'Файлҳо',vtSet:'Танзимот',
+    vAdd:'+ Илова кардани файл',vOrigNote:'Файли аслӣ дар галерея мемонад, онро худатон нест кунед.',
+    vCats:['🖼 Сурат','🎞 Видео','🎵 Мусиқӣ ва овоз','📦 Барнома','📄 Ҳуҷҷат'],
+    vEmpty:'Дар ин бахш ҳоло файл нест.<br>Бо тугмаи «Илова кардани файл» илова кунед.',
+    vOpen:'Кушодан',vDelConfirm:'Ин файл аз сейф нест карда шавад?',
+    vExport:'Бровардан',vClose:'Пӯшидан',
+    vForceWarn:'Рамзи аввала (1234) умумӣ аст. Лутфан ҳозир рамзи худатонро муқаррар кунед, баъд сейф кушода мешавад.',
+    vShieldH:'Ҳифзи экран',vShieldDesc:'Ҳангоми баромадан аз барнома ё кушодани рӯйхати барномаҳо экран пӯшида мешавад. Нусхабардорӣ ва менюи нигоҳдорӣ манъ мешавад.',
+    vApkNote:'Дар барномаи Android (APK) скриншот ва сабти экран манъ аст. Дар браузер (сайт) манъ карда намешавад.',
+    vChgH:'Иваз кардани рамз',vCurPin:'Рамзи ҳозира',vNewPin:'Рамзи нав (4–8 рақам)',vRepPin:'Рамзи навро такрор кунед',vSave:'Захира кардан',
+    vDecH:'Сейфи қалбакӣ',vDecDesc:'Рамзи дуюм сейфи алоҳидаи холиро мекушояд. Агар касе шуморо маҷбур кунад, ин рамзро нишон диҳед.',
+    vDecPin:'Рамзи сейфи қалбакӣ (4–8 рақам)',vDecBtn:'Сохтан ё иваз кардан',
+    vBkH:'Нусхаи эҳтиётӣ',vBkDesc:'Файли рамзгузоришуда сохта мешавад. Онро дар ҷои бехатар нигоҳ доред.',
+    vBkBtn:'Нусха сохтан',vBkPin:'Рамзи нусха барои барқарорсозӣ',vRsBtn:'Аз файл барқарор кардан',
+    vHelpNote:'Сейфро кушодан: дар калкулятор рамзро нависед ва «=» пахш кунед. Рамзи аввала: 1234.',
+    subTitle:'Обунаи солонаи Сейф — 10 сомонӣ',
+    subStep1:'1. Маблағи 10 сомонӣ гузаронед (барои 366 рӯз):',
+    subBanks:'Бонкҳо: <b>Душанбе Сити</b>, <b>Алиф</b>, <b>Эсхата</b>',
+    subOwner:'Ба номи: <b>Сироҷиддин Н.С.</b>',
+    subAcc:'Ҳисоб:',subForeign:'Барои хориҷиён / кортҳои Visa:',
+    subVisaTjs:'Visa (сомонӣ):',subVisaUsd:'Visa ($ доллар):',
+    subCopy:'Нусха',subCopied:'Нусха шуд ✓',
+    subStep2:'2. Чекро ба мо равон кунед (як тугмаро пахш кунед):',
+    subWa:'Фиристодани чек ба WhatsApp',subTg:'Фиристодани чек ба Telegram',
+    subCodeLbl:'Рамзи тасдиқи 366-рӯзаро ворид кунед:',
+    subCodePh:'Масалан: Q8M4-K2V9-5W1L',
+    subActBtn:'Тасдиқ ва фаъолсозӣ (1 дақиқа)',
+    subWaitTitle:'Дар ҳоли фаъолсозӣ...',subSec:'сония',
+    subWaitDesc:'Сейф пас аз 1 дақиқа барои 366 рӯз фаъол мешавад.'
+  },
+  ru:{
+    title:'Калькулятор',brand:'Боэътимод Гурух',
+    nav:['Калькулятор','Валюта','Единицы','Работа'],
+    histClear:'Очистить',histEmpty:'История пуста.',
+    srcM:'Рынок',srcN:'Нацбанк',loading:'Загрузка...',updating:'Обновление...',
+    stNbtOk:'Официальный курс Национального банка Таджикистана',stNbtDate:' · дата: ',
+    stNbtCached:'Не обновлено. Сохранённый курс Нацбанка',stNbtFail:'Курс Нацбанка недоступен. Показан рыночный курс.',
+    stMktOk:'Рыночный курс · обновлено: ',stMktCur:' валют',
+    stMktCached:'Нет интернета. Показан последний курс.',stMktNone:'Нет интернета и сохранённых курсов. Откройте с интернетом.',
+    uCats:['Длина','Вес','Площадь','Объём','Температура'],
+    uUnits:{
+      'мм':'мм','см':'см','м':'м','км':'км','дюйм':'дюйм','фут':'фут','мил':'миля',
+      'г':'г','кг':'кг','тонна':'тонна','фунт':'фунт','унсия':'унция',
+      'м²':'м²','км²':'км²','га':'га','сотих':'сотка','акр':'акр',
+      'мл':'мл','литр':'литр','м³':'м³','галлон':'галлон',
+      '°C':'°C','°F':'°F','K':'K'
+    },
+    wTools:[
+      {n:'Процент: X% от Y',f:['Процент (%)','Число'],r:['Результат']},
+      {n:'Рост или снижение (%)',f:['Начальное значение','Новое значение'],r:['Изменение (%)']},
+      {n:'Скидка',f:['Цена','Скидка (%)'],r:['Новая цена','Экономия']},
+      {n:'Налог (НДС)',f:['Сумма','Ставка (%)'],r:['Налог сверху','Сумма с налогом','Налог внутри суммы','Сумма без налога']},
+      {n:'Зарплата (чистая)',f:['Общая зарплата','Налог (%)','Прочие вычеты (%)'],r:['Всего вычетов','Чистая зарплата']},
+      {n:'Кредит (аннуитет)',f:['Сумма кредита','Годовой процент (%)','Срок (мес.)'],r:['Ежемесячный платёж','Общая выплата','Переплата (проценты)']}
+    ],
+    workNote:'Проверяйте ставки налогов и НДС по действующему законодательству.',
+    updTitle:'Доступно обновление',updDesc:'Обновите приложение для работы новых функций.',updBtn:'Обновить',
+    notesTitle:'🔔 Обновления',notesClose:'Понятно',
+    vTitle:'Сейф',vLock:'Заблокировать',vtFiles:'Файлы',vtSet:'Настройки',
+    vAdd:'+ Добавить файл',vOrigNote:'Оригинал остаётся в галерее, удалите его самостоятельно.',
+    vCats:['🖼 Фото','🎞 Видео','🎵 Аудио','📦 Приложения','📄 Документы'],
+    vEmpty:'В этом разделе пока нет файлов.<br>Нажмите «Добавить файл».',
+    vOpen:'Открыть',vDelConfirm:'Удалить этот файл из сейфа?',
+    vExport:'Экспортировать',vClose:'Закрыть',
+    vForceWarn:'Стандартный код (1234) небезопасен. Установите свой код для открытия сейфа.',
+    vShieldH:'Защита экрана',vShieldDesc:'При сворачивании приложения экран скрывается, копирование блокируется.',
+    vApkNote:'В приложении Android (APK) скриншоты запрещены. В браузере запретить нельзя.',
+    vChgH:'Изменить код',vCurPin:'Текущий код',vNewPin:'Новый код (4–8 цифр)',vRepPin:'Повторите новый код',vSave:'Сохранить',
+    vDecH:'Ложный сейф',vDecDesc:'Второй код открывает пустой сейф. Используйте его при принуждении.',
+    vDecPin:'Код ложного сейфа (4–8 цифр)',vDecBtn:'Создать или изменить',
+    vBkH:'Резервная копия',vBkDesc:'Создаётся зашифрованный файл резервной копии. Храните его в надёжном месте.',
+    vBkBtn:'Создать копию',vBkPin:'Пароль резервной копии',vRsBtn:'Восстановить из файла',
+    vHelpNote:'Открыть сейф: введите код в калькуляторе и нажмите «=». Код по умолчанию: 1234.',
+    subTitle:'Годовая подписка Сейфа — 10 сомони',
+    subStep1:'1. Переведите 10 сомони (на 366 дней):',
+    subBanks:'Банки: <b>Душанбе Сити</b>, <b>Алиф</b>, <b>Эсхата</b>',
+    subOwner:'Получатель: <b>Сироджиддин Н.С.</b>',
+    subAcc:'Счёт:',subForeign:'Для зарубежных переводов / карты Visa:',
+    subVisaTjs:'Visa (сомони):',subVisaUsd:'Visa ($ доллар):',
+    subCopy:'Копия',subCopied:'Скопировано ✓',
+    subStep2:'2. Отправьте чек нам (нажмите одну кнопку):',
+    subWa:'Отправить чек в WhatsApp',subTg:'Отправить чек в Telegram',
+    subCodeLbl:'Введите код подтверждения на 366 дней:',
+    subCodePh:'Например: Q8M4-K2V9-5W1L',
+    subActBtn:'Подтвердить и активировать (1 минута)',
+    subWaitTitle:'Идёт активация...',subSec:'сек.',
+    subWaitDesc:'Сейф активируется через 1 минуту на 366 дней.'
+  },
+  uz:{
+    title:'Kalkulyator',brand:"Bo'etimod Guruh",
+    nav:['Kalkulyator','Valyuta','Birliklar','Ish'],
+    histClear:'Tozalash',histEmpty:"Tarix bo'sh.",
+    srcM:'Bozor',srcN:'Milliy bank',loading:'Yuklanmoqda...',updating:'Yangilanmoqda...',
+    stNbtOk:'Tojikiston Milliy bankining rasmiy kursi',stNbtDate:' · sana: ',
+    stNbtCached:'Yangilanmadi. Saqlangan Milliy bank kursi',stNbtFail:"Milliy bank kursi mavjud emas. Bozor kursi ko'rsatilmoqda.",
+    stMktOk:'Bozor kursi · yangilandi: ',stMktCur:' valyuta',
+    stMktCached:"Internet yo'q. Oxirgi kurs ko'rsatilmoqda.",stMktNone:"Internet va saqlangan kurslar yo'q.",
+    uCats:['Uzunlik','Vazn','Maydon','Hajm','Harorat'],
+    uUnits:{
+      'мм':'mm','см':'sm','м':'m','км':'km','дюйм':'dyuym','фут':'fut','мил':'mil',
+      'г':'g','кг':'kg','тонна':'tonna','фунт':'funt','унсия':'unsiya',
+      'м²':'m²','км²':'km²','га':'ga','сотих':'sotix','акр':'akr',
+      'мл':'ml','литр':'litr','м³':'m³','галлон':'gallon',
+      '°C':'°C','°F':'°F','K':'K'
+    },
+    wTools:[
+      {n:'Foiz: Y dan X%',f:['Foiz (%)','Son'],r:['Natija']},
+      {n:"O'sish yoki kamayish (%)",f:['Boshlang‘ich qiymat','Yangi qiymat'],r:["O'zgarish (%)"]},
+      {n:'Chegirma',f:['Narx','Chegirma (%)'],r:['Yangi narx','Tejaldi']},
+      {n:'Soliq (QQS)',f:['Summa','Stavka (%)'],r:['Ustama soliq','Soliqli summa','Ichki soliq','Soliqsiz summa']},
+      {n:'Maosh (sof)',f:['Umumiy maosh','Soliq (%)','Boshqa ushlanmalar (%)'],r:['Jami ushlanma','Sof maosh']},
+      {n:"Kredit (to'lov)",f:['Kredit summasi','Yillik foiz (%)','Muddat (oy)'],r:["Oylik to'lov","Jami to'lov",'Ortiqcha foiz']}
+    ],
+    workNote:"Soliq va QQS stavkalarini amaldagi qonunchilikdan tekshiring.",
+    updTitle:'Yangi yangilanish mavjud',updDesc:"Yangi funksiyalar ishlashi uchun ilovani yangilang.",updBtn:'Yangilash',
+    notesTitle:'🔔 Yangilanishlar',notesClose:'Tushunarli',
+    vTitle:'Seyf',vLock:'Qulflash',vtFiles:'Fayllar',vtSet:'Sozlamalar',
+    vAdd:"+ Fayl qo'shish",vOrigNote:"Asl fayl galereyada qoladi, uni o'zingiz o'chiring.",
+    vCats:['🖼 Rasm','🎞 Video','🎵 Audio','📦 Ilovalar','📄 Hujjatlar'],
+    vEmpty:"Bu bo'limda hali fayl yo'q.<br>«Fayl qo'shish» tugmasini bosing.",
+    vOpen:'Ochish',vDelConfirm:"Ushbu fayl seyfdan o'chirilsinmi?",
+    vExport:'Eksport qilish',vClose:'Yopish',
+    vForceWarn:"Standart kod (1234) umumiy. Iltimos, o'z kodingizni o'rnating.",
+    vShieldH:'Ekran himoyasi',vShieldDesc:"Ilovadan chiqqanda ekran yopiladi va nusxalash bloklanadi.",
+    vApkNote:"Android ilovasida (APK) skrinshot taqiqlangan.",
+    vChgH:"Kodni o'zgartirish",vCurPin:'Joriy kod',vNewPin:'Yangi kod (4–8 raqam)',vRepPin:'Yangi kodni takrorlang',vSave:'Saqlash',
+    vDecH:'Soxta seyf',vDecDesc:"Ikkinchi kod alohida bo'sh seyfni ochadi.",
+    vDecPin:'Soxta seyf kodi (4–8 raqam)',vDecBtn:"Yaratish yoki o'zgartirish",
+    vBkH:'Zaxira nusxa',vBkDesc:'Shifrlangan zaxira fayli yaratiladi. Uni xavfsiz joyda saqlang.',
+    vBkBtn:'Nusxa yaratish',vBkPin:'Tiklash uchun parol',vRsBtn:'Fayldan tiklash',
+    vHelpNote:"Seyfni ochish: kalkulyatorda kodni terib «=» bosing. Standart kod: 1234.",
+    subTitle:'Seyf yillik obunasi — 10 somoni',
+    subStep1:"1. 10 somoni o'tkazing (366 kun uchun):",
+    subBanks:'Banklar: <b>Dushanbe City</b>, <b>Alif</b>, <b>Eskhata</b>',
+    subOwner:'Qabul qiluvchi: <b>Sirojiddin N.S.</b>',
+    subAcc:'Hisob:',subForeign:'Xorijdan / Visa kartalar uchun:',
+    subVisaTjs:'Visa (somoni):',subVisaUsd:'Visa ($ dollar):',
+    subCopy:'Nusxa',subCopied:'Nusxalandi ✓',
+    subStep2:'2. Chekni bizga yuboring (bitta tugmani bosing):',
+    subWa:'Chekni WhatsApp orqali yuborish',subTg:'Chekni Telegram orqali yuborish',
+    subCodeLbl:'366 kunlik tasdiqlash kodini kiriting:',
+    subCodePh:'Masalan: Q8M4-K2V9-5W1L',
+    subActBtn:'Tasdiqlash va faollashtirish (1 daqiqa)',
+    subWaitTitle:'Faollashtirilmoqda...',subSec:'soniya',
+    subWaitDesc:'Seyf 1 daqiqadan so‘ng 366 kunga faollashadi.'
+  },
+  prs:{
+    title:'ماشین حساب',brand:'گروه بااعتماد',
+    nav:['ماشین حساب','ارز','واحدها','کاری'],
+    histClear:'پاک کردن',histEmpty:'تاریخچه خالی است.',
+    srcM:'بازار',srcN:'بانک ملی',loading:'در حال بارگیری...',updating:'در حال به‌روزرسانی...',
+    stNbtOk:'نرخ رسمی بانک ملی تاجیکستان',stNbtDate:' · تاریخ: ',
+    stNbtCached:'به‌روز نشد. نرخ ذخیره‌شده بانک ملی',stNbtFail:'نرخ بانک ملی در دسترس نیست. نرخ بازار نمایش داده می‌شود.',
+    stMktOk:'نرخ بازار · به‌روزرسانی: ',stMktCur:' ارز',
+    stMktCached:'انترنت نیست. آخرین نرخ نمایش داده می‌شود.',stMktNone:'انترنت و نرخ ذخیره‌شده وجود ندارد.',
+    uCats:['طول','وزن','مساحت','حجم','دما'],
+    uUnits:{
+      'мм':'میلی‌متر','см':'سانتی‌متر','м':'متر','км':'کیلومتر','дюйм':'اینچ','фут':'فوت','мил':'مایل',
+      'г':'گرم','кг':'کیلوگرم','тонна':'تن','фунт':'پوند','унсия':'اونس',
+      'м²':'متر مربع','км²':'کیلومتر مربع','га':'هکتار','сотих':'سوتیک','акр':'ایکر',
+      'мл':'میلی‌لیتر','литр':'لیتر','м³':'متر مکعب','галлон':'گالن',
+      '°C':'°C','°F':'°F','K':'K'
+    },
+    wTools:[
+      {n:'فیصدی: X% از Y',f:['فیصد (%)','عدد'],r:['نتیجه']},
+      {n:'افزایش یا کاهش (%)',f:['مقدار اول','مقدار جدید'],r:['تغییرات (%)']},
+      {n:'تخفیف',f:['قیمت','تخفیف (%)'],r:['قیمت جدید','صرفه‌جویی']},
+      {n:'مالیات (VAT)',f:['مبلغ','نرخ (%)'],r:['مالیات اضافه','مبلغ با مالیات','مالیات داخل مبلغ','مبلغ بدون مالیات']},
+      {n:'معاش (خالص)',f:['معاش کل','مالیات (%)','کسورات دیگر (%)'],r:['مجموع کسورات','معاش خالص']},
+      {n:'قرضه (قسط مساوی)',f:['مبلغ قرضه','فیصد سالانه (%)','مدت (ماه)'],r:['قسط ماهانه','مجموع پرداخت','اضافه پرداخت (سود)']}
+    ],
+    workNote:'نرخ‌های مالیات را مطابق قانون نافذ بررسی کنید.',
+    updTitle:'به‌روزرسانی جدید موجود است',updDesc:'برای کارکرد امکانات جدید برنامه را به‌روز کنید.',updBtn:'به‌روزرسانی',
+    notesTitle:'🔔 به‌روزرسانی‌ها',notesClose:'فهمیدم',
+    vTitle:'گاوصندوق',vLock:'قفل کردن',vtFiles:'فایل‌ها',vtSet:'تنظیمات',
+    vAdd:'+ افزودن فایل',vOrigNote:'فایل اصلی در گالری می‌ماند، آن را خودتان حذف کنید.',
+    vCats:['🖼 عکس','🎞 ویدیو','🎵 صدا','📦 برنامه','📄 اسناد'],
+    vEmpty:'در این بخش هنوز فایلی نیست.<br>دکمه «افزودن فایل» را بزنید.',
+    vOpen:'باز کردن',vDelConfirm:'این فایل از گاوصندوق حذف شود؟',
+    vExport:'خروجی گرفتن',vClose:'بستن',
+    vForceWarn:'رمز اولیه (1234) عمومی است. لطفاً اکنون رمز خود را تعیین کنید.',
+    vShieldH:'محافظت صفحه',vShieldDesc:'هنگام خروج از برنامه صفحه پوشانده می‌شود و کاپی کردن ممنوع می‌گردد.',
+    vApkNote:'در برنامه اندروید (APK) اسکرین‌شات ممنوع است.',
+    vChgH:'تغییر رمز',vCurPin:'رمز فعلی',vNewPin:'رمز جدید (۴ تا ۸ رقم)',vRepPin:'تکرار رمز جدید',vSave:'ذخیره کردن',
+    vDecH:'گاوصندوق جعلی',vDecDesc:'رمز دوم یک گاوصندوق خالی جداگانه را باز می‌کند.',
+    vDecPin:'رمز گاوصندوق جعلی (۴ تا ۸ رقم)',vDecBtn:'ساختن یا تغییر دادن',
+    vBkH:'نسخه پشتیبان',vBkDesc:'فایل رمزگذاری‌شده ساخته می‌شود. آن را در جای امن نگه دارید.',
+    vBkBtn:'ساخت نسخه پشتیبان',vBkPin:'رمز بازیابی نسخه',vRsBtn:'بازیابی از فایل',
+    vHelpNote:'باز کردن گاوصندوق: در ماشین حساب رمز را بنویسید و «=» بزنید. رمز اولیه: 1234.',
+    subTitle:'اشتراک سالانه گاوصندوق — ۱۰ سامانی',
+    subStep1:'۱. مبلغ ۱۰ سامانی انتقال دهید (برای ۳۶۶ روز):',
+    subBanks:'بانک‌ها: <b>دوشنبه سیتی</b>، <b>الف</b>، <b>اسخطه</b>',
+    subOwner:'به نام: <b>سیراج‌الدین ن.س.</b>',
+    subAcc:'حساب:',subForeign:'برای خارج از کشور / کارت‌های Visa:',
+    subVisaTjs:'Visa (سامانی):',subVisaUsd:'Visa ($ دالر):',
+    subCopy:'کاپی',subCopied:'کاپی شد ✓',
+    subStep2:'۲. رسید را برای ما بفرستید (یک دکمه را بزنید):',
+    subWa:'ارسال رسید به واتس‌اپ',subTg:'ارسال رسید به تلگرام',
+    subCodeLbl:'کد تایید ۳۶۶ روزه را وارد کنید:',
+    subCodePh:'مثال: Q8M4-K2V9-5W1L',
+    subActBtn:'تایید و فعال‌سازی (۱ دقیقه)',
+    subWaitTitle:'در حال فعال‌سازی...',subSec:'ثانیه',
+    subWaitDesc:'گاوصندوق پس از ۱ دقیقه برای ۳۶۶ روز فعال می‌شود.'
+  },
+  fa:{
+    title:'ماشین حساب',brand:'گروه بااعتماد',
+    nav:['ماشین حساب','ارز','واحدها','کاری'],
+    histClear:'پاک کردن',histEmpty:'تاریخچه خالی است.',
+    srcM:'بازار',srcN:'بانک ملی',loading:'در حال بارگذاری...',updating:'در حال به‌روزرسانی...',
+    stNbtOk:'نرخ رسمی بانک ملی تاجیکستان',stNbtDate:' · تاریخ: ',
+    stNbtCached:'به‌روز نشد. نرخ ذخیره‌شده بانک ملی',stNbtFail:'نرخ بانک ملی در دسترس نیست. نرخ بازار نمایش داده می‌شود.',
+    stMktOk:'نرخ بازار · به‌روزرسانی: ',stMktCur:' ارز',
+    stMktCached:'اینترنت نیست. آخرین نرخ نمایش داده می‌شود.',stMktNone:'اینترنت و نرخ ذخیره‌شده وجود ندارد.',
+    uCats:['طول','وزن','مساحت','حجم','دما'],
+    uUnits:{
+      'мм':'میلی‌متر','см':'سانتی‌متر','м':'متر','км':'کیلومتر','дюйм':'اینچ','фут':'فوت','мил':'مایل',
+      'г':'گرم','кг':'کیلوگرم','тонна':'تن','фунт':'پوند','унсия':'اونس',
+      'м²':'متر مربع','км²':'کیلومتر مربع','га':'هکتار','сотих':'سوتیک','акр':'جریب',
+      'мл':'میلی‌لیتر','литр':'لیتر','м³':'متر مکعب','галлон':'گالن',
+      '°C':'°C','°F':'°F','K':'K'
+    },
+    wTools:[
+      {n:'درصد: X% از Y',f:['درصد (%)','عدد'],r:['نتیجه']},
+      {n:'افزایش یا کاهش (%)',f:['مقدار اولیه','مقدار جدید'],r:['تغییر (%)']},
+      {n:'تخفیف',f:['قیمت','تخفیف (%)'],r:['قیمت جدید','سود شما']},
+      {n:'مالیات (ارزش افزوده)',f:['مبلغ','نرخ (%)'],r:['مالیات اضافه','مبلغ با مالیات','مالیات داخل مبلغ','مبلغ بدون مالیات']},
+      {n:'حقوق (خالص)',f:['حقوق کل','مالیات (%)','سایر کسورات (%)'],r:['جمع کسورات','حقوق خالص']},
+      {n:'وام (اقساط مساوی)',f:['مبلغ وام','سود سالانه (%)','مدت (ماه)'],r:['قسط ماهانه','مجموع پرداختی','سود کل']}
+    ],
+    workNote:'نرخ‌های مالیات و ارزش افزوده را مطابق قوانین جاری بررسی کنید.',
+    updTitle:'به‌روزرسانی جدید موجود است',updDesc:'برای استفاده از امکانات جدید برنامه را به‌روز کنید.',updBtn:'به‌روزرسانی',
+    notesTitle:'🔔 به‌روزرسانی‌ها',notesClose:'متوجه شدم',
+    vTitle:'گاوصندوق',vLock:'قفل کردن',vtFiles:'فایل‌ها',vtSet:'تنظیمات',
+    vAdd:'+ افزودن فایل',vOrigNote:'فایل اصلی در گالری باقی می‌ماند، خودتان آن را حذف کنید.',
+    vCats:['🖼 تصویر','🎞 ویدیو','🎵 صدا','📦 برنامه','📄 اسناد'],
+    vEmpty:'در این بخش هنوز فایلی نیست.<br>دکمه «افزودن فایل» را بزنید.',
+    vOpen:'باز کردن',vDelConfirm:'این فایل از گاوصندوق حذف شود؟',
+    vExport:'خروجی گرفتن',vClose:'بستن',
+    vForceWarn:'رمز اولیه (1234) عمومی است. لطفاً اکنون رمز خود را تنظیم کنید.',
+    vShieldH:'محافظ صفحه',vShieldDesc:'هنگام خروج از برنامه صفحه پوشانده می‌شود و کپی کردن مسدود می‌شود.',
+    vApkNote:'در برنامه اندروید (APK) اسکرین‌شات ممنوع است.',
+    vChgH:'تغییر رمز',vCurPin:'رمز فعلی',vNewPin:'رمز جدید (۴ تا ۸ رقم)',vRepPin:'تکرار رمز جدید',vSave:'ذخیره',
+    vDecH:'گاوصندوق جعلی',vDecDesc:'رمز دوم یک گاوصندوق خالی جداگانه را باز می‌کند.',
+    vDecPin:'رمز گاوصندوق جعلی (۴ تا ۸ رقم)',vDecBtn:'ایجاد یا تغییر',
+    vBkH:'نسخه پشتیبان',vBkDesc:'فایل رمزگذاری‌شده ایجاد می‌شود. آن را در جای امن نگهداری کنید.',
+    vBkBtn:'ایجاد نسخه پشتیبان',vBkPin:'رمز بازیابی نسخه',vRsBtn:'بازیابی از فایل',
+    vHelpNote:'باز کردن گاوصندوق: در ماشین حساب رمز را وارد کرده و «=» بزنید. رمز اولیه: 1234.',
+    subTitle:'اشتراک سالانه گاوصندوق — ۱۰ سامانی',
+    subStep1:'۱. مبلغ ۱۰ سامانی واریز کنید (برای ۳۶۶ روز):',
+    subBanks:'بانک‌ها: <b>دوشنبه سیتی</b>، <b>الف</b>، <b>اسخطه</b>',
+    subOwner:'به نام: <b>سیراج‌الدین ن.س.</b>',
+    subAcc:'حساب:',subForeign:'برای خارج از کشور / کارت‌های Visa:',
+    subVisaTjs:'Visa (سامانی):',subVisaUsd:'Visa ($ دلار):',
+    subCopy:'کپی',subCopied:'کپی شد ✓',
+    subStep2:'۲. رسید را برای ما ارسال کنید (یک دکمه را بزنید):',
+    subWa:'ارسال رسید در واتساپ',subTg:'ارسال رسید در تلگرام',
+    subCodeLbl:'کد تایید ۳۶۶ روزه را وارد کنید:',
+    subCodePh:'مثال: Q8M4-K2V9-5W1L',
+    subActBtn:'تایید و فعال‌سازی (۱ دقیقه)',
+    subWaitTitle:'در حال فعال‌سازی...',subSec:'ثانیه',
+    subWaitDesc:'گاوصندوق پس از ۱ دقیقه برای ۳۶۶ روز فعال می‌شود.'
+  },
+  en:{
+    title:'Calculator',brand:"Bo'etimod Group",
+    nav:['Calculator','Currency','Units','Work'],
+    histClear:'Clear',histEmpty:'History is empty.',
+    srcM:'Market',srcN:'National Bank',loading:'Loading...',updating:'Updating...',
+    stNbtOk:'Official rate of National Bank of Tajikistan',stNbtDate:' · date: ',
+    stNbtCached:'Not updated. Saved National Bank rate',stNbtFail:'National Bank rate unavailable. Showing market rate.',
+    stMktOk:'Market rate · updated: ',stMktCur:' currencies',
+    stMktCached:'Offline. Showing last saved rate.',stMktNone:'Offline and no saved rates. Connect to the internet.',
+    uCats:['Length','Weight','Area','Volume','Temperature'],
+    uUnits:{
+      'мм':'mm','см':'cm','м':'m','км':'km','дюйм':'inch','фут':'foot','мил':'mile',
+      'г':'g','кг':'kg','тонна':'ton','фунт':'lb','унсия':'oz',
+      'м²':'m²','км²':'km²','га':'ha','сотих':'are','акр':'acre',
+      'мл':'ml','литр':'liter','м³':'m³','галлон':'gallon',
+      '°C':'°C','°F':'°F','K':'K'
+    },
+    wTools:[
+      {n:'Percent: X% of Y',f:['Percent (%)','Number'],r:['Result']},
+      {n:'Increase or Decrease (%)',f:['Initial Value','New Value'],r:['Change (%)']},
+      {n:'Discount',f:['Price','Discount (%)'],r:['Final Price','You Save']},
+      {n:'Tax (VAT)',f:['Amount','Rate (%)'],r:['Tax Added','Total with Tax','Tax Included','Net Amount']},
+      {n:'Net Salary',f:['Gross Salary','Tax (%)','Other Deductions (%)'],r:['Total Deductions','Net Salary']},
+      {n:'Loan (Equal Payments)',f:['Loan Amount','Annual Interest (%)','Term (months)'],r:['Monthly Payment','Total Payment','Total Interest']}
+    ],
+    workNote:'Verify tax and VAT rates according to current local laws.',
+    updTitle:'New Update Available',updDesc:'Update the app to enable new features.',updBtn:'Update',
+    notesTitle:'🔔 Updates',notesClose:'Got it',
+    vTitle:'Vault',vLock:'Lock',vtFiles:'Files',vtSet:'Settings',
+    vAdd:'+ Add File',vOrigNote:'Original file stays in your gallery; delete it manually.',
+    vCats:['🖼 Photos','🎞 Videos','🎵 Audio','📦 Apps','📄 Docs'],
+    vEmpty:'No files in this section yet.<br>Tap «Add File» to hide files.',
+    vOpen:'Open',vDelConfirm:'Delete this file from the vault?',
+    vExport:'Export',vClose:'Close',
+    vForceWarn:'Default PIN (1234) is public. Please set your own PIN now.',
+    vShieldH:'Screen Shield',vShieldDesc:'Hides screen when leaving the app and blocks copying.',
+    vApkNote:'Screenshots are blocked in Android APK. Cannot be blocked in web browsers.',
+    vChgH:'Change PIN',vCurPin:'Current PIN',vNewPin:'New PIN (4–8 digits)',vRepPin:'Repeat new PIN',vSave:'Save',
+    vDecH:'Decoy Vault',vDecDesc:'A second PIN opens a separate empty vault for emergencies.',
+    vDecPin:'Decoy PIN (4–8 digits)',vDecBtn:'Create or Change',
+    vBkH:'Encrypted Backup',vBkDesc:'Creates an encrypted backup file. Store it safely.',
+    vBkBtn:'Create Backup',vBkPin:'Backup password for restore',vRsBtn:'Restore from File',
+    vHelpNote:'Open Vault: enter PIN in calculator and press «=». Default PIN: 1234.',
+    subTitle:'Annual Vault Subscription — 10 TJS',
+    subStep1:'1. Transfer 10 TJS (for 366 days):',
+    subBanks:'Banks: <b>Dushanbe City</b>, <b>Alif</b>, <b>Eskhata</b>',
+    subOwner:'Recipient: <b>Sirojiddin N.S.</b>',
+    subAcc:'Account:',subForeign:'International / Visa Cards:',
+    subVisaTjs:'Visa (TJS):',subVisaUsd:'Visa ($ USD):',
+    subCopy:'Copy',subCopied:'Copied ✓',
+    subStep2:'2. Send us the receipt (tap one button):',
+    subWa:'Send Receipt via WhatsApp',subTg:'Send Receipt via Telegram',
+    subCodeLbl:'Enter 366-day activation code:',
+    subCodePh:'Example: Q8M4-K2V9-5W1L',
+    subActBtn:'Confirm & Activate (1 min)',
+    subWaitTitle:'Activating...',subSec:'sec',
+    subWaitDesc:'Vault activates in 1 minute for 366 days.'
+  },
+  zh:{
+    title:'计算器',brand:'Bo\'etimod 集团',
+    nav:['计算器','汇率','单位','办公'],
+    histClear:'清除',histEmpty:'历史记录为空。',
+    srcM:'市场汇率',srcN:'国家银行',loading:'加载中...',updating:'更新中...',
+    stNbtOk:'塔吉克斯坦国家银行官方汇率',stNbtDate:' · 日期: ',
+    stNbtCached:'未更新。显示已保存的国家银行汇率',stNbtFail:'国家银行汇率不可用，显示市场汇率。',
+    stMktOk:'市场汇率 · 更新时间: ',stMktCur:' 种货币',
+    stMktCached:'无网络。显示上次保存的汇率。',stMktNone:'无网络且无保存的汇率，请联网后打开。',
+    uCats:['长度','重量','面积','体积','温度'],
+    uUnits:{
+      'мм':'毫米','см':'厘米','м':'米','км':'公里','дюйм':'英寸','фут':'英尺','мил':'英里',
+      'г':'克','кг':'公斤','тонна':'吨','фунт':'磅','унсия':'盎司',
+      'м²':'平方米','км²':'平方公里','га':'公顷','сотих':'公亩','акр':'英亩',
+      'мл':'毫升','литр':'升','м³':'立方米','галлон':'加仑',
+      '°C':'°C','°F':'°F','K':'K'
+    },
+    wTools:[
+      {n:'百分比：Y 的 X%',f:['百分比 (%)','数值'],r:['结果']},
+      {n:'增长或减少 (%)',f:['初始值','新值'],r:['变化 (%)']},
+      {n:'折扣计算',f:['原价','折扣 (%)'],r:['折后价','节省金额']},
+      {n:'税费 (增值税)',f:['金额','税率 (%)'],r:['附加税费','含税总额','内含税费','不含税金额']},
+      {n:'净工资',f:['税前工资','税率 (%)','其他扣除 (%)'],r:['总扣除额','实发工资']},
+      {n:'贷款 (等额本息)',f:['贷款金额','年利率 (%)','期限 (月)'],r:['每月还款','还款总额','总利息']}
+    ],
+    workNote:'请根据现行法规核实税率和增值税率。',
+    updTitle:'发现新版本',updDesc:'请更新应用以使用新功能。',updBtn:'立即更新',
+    notesTitle:'🔔 更新日志',notesClose:'知道了',
+    vTitle:'保险箱',vLock:'锁定',vtFiles:'文件',vtSet:'设置',
+    vAdd:'+ 添加文件',vOrigNote:'原文件仍保留在相册中，请手动删除。',
+    vCats:['🖼 图片','🎞 视频','🎵 音频','📦 应用','📄 文档'],
+    vEmpty:'此分类暂无文件。<br>点击«添加文件»导入。',
+    vOpen:'打开',vDelConfirm:'确定从保险箱删除此文件？',
+    vExport:'导出',vClose:'关闭',
+    vForceWarn:'默认密码 (1234) 不安全，请立即设置您的专属密码。',
+    vShieldH:'屏幕保护',vShieldDesc:'切换应用时隐藏屏幕并禁止复制。',
+    vApkNote:'Android 应用 (APK) 中禁止截屏。',
+    vChgH:'修改密码',vCurPin:'当前密码',vNewPin:'新密码 (4–8位数字)',vRepPin:'确认新密码',vSave:'保存',
+    vDecH:'伪装保险箱',vDecDesc:'第二密码可打开一个独立的空保险箱以应对紧急情况。',
+    vDecPin:'伪装密码 (4–8位数字)',vDecBtn:'创建或修改',
+    vBkH:'加密备份',vBkDesc:'生成加密备份文件，请妥善保管。',
+    vBkBtn:'创建备份',vBkPin:'恢复备份密码',vRsBtn:'从文件恢复',
+    vHelpNote:'打开保险箱：在计算器输入密码并按 «=»。默认密码：1234。',
+    subTitle:'保险箱年度订阅 — 10 索莫尼',
+    subStep1:'1. 转账 10 索莫尼（有效期 366 天）：',
+    subBanks:'银行：<b>Dushanbe City</b>、<b>Alif</b>、<b>Eskhata</b>',
+    subOwner:'收款人：<b>Sirojiddin N.S.</b>',
+    subAcc:'账号：',subForeign:'国际转账 / Visa 卡：',
+    subVisaTjs:'Visa (索莫尼):',subVisaUsd:'Visa ($ 美元):',
+    subCopy:'复制',subCopied:'已复制 ✓',
+    subStep2:'2. 发送转账凭证给我们（点击下方按钮）：',
+    subWa:'通过 WhatsApp 发送凭证',subTg:'通过 Telegram 发送凭证',
+    subCodeLbl:'请输入 366 天激活码：',
+    subCodePh:'例如：Q8M4-K2V9-5W1L',
+    subActBtn:'确认并激活（1分钟）',
+    subWaitTitle:'正在激活...',subSec:'秒',
+    subWaitDesc:'保险箱将在 1 分钟后激活，有效期 366 天。'
+  },
+  ky:{
+    title:'Калькулятор',brand:'Боэътимод Гурух',
+    nav:['Калькулятор','Валюта','Бирдиктер','Иш'],
+    histClear:'Тазалоо',histEmpty:'Тарых бош.',
+    srcM:'Базар',srcN:'Улуттук банк',loading:'Жүктөлүүдө...',updating:'Жаңыланууда...',
+    stNbtOk:'Тажикстан Улуттук банкынын расмий курсу',stNbtDate:' · күнү: ',
+    stNbtCached:'Жаңыланган жок. Сакталган курс',stNbtFail:'Улуттук банк курсу жеткиликсиз. Базар курсу көрсөтүлдү.',
+    stMktOk:'Базар курсу · жаңыланды: ',stMktCur:' валюта',
+    stMktCached:'Интернет жок. Акыркы курс көрсөтүлүүдө.',stMktNone:'Интернет жана сакталган курс жок.',
+    uCats:['Узундук','Салмак','Аянт','Көлөм','Температура'],
+    uUnits:{
+      'мм':'мм','см':'см','м':'м','км':'км','дюйм':'дюйм','фут':'фут','мил':'миля',
+      'г':'г','кг':'кг','тонна':'тонна','фунт':'фунт','унсия':'унция',
+      'м²':'м²','км²':'км²','га':'га','сотих':'сотых','акр':'акр',
+      'мл':'мл','литр':'литр','м³':'м³','галлон':'галлон',
+      '°C':'°C','°F':'°F','K':'K'
+    },
+    wTools:[
+      {n:'Пайыз: Y санынан X%',f:['Пайыз (%)','Сан'],r:['Натыйжа']},
+      {n:'Өсүү же азаюу (%)',f:['Баштапкы маани','Жаңы маани'],r:['Өзгөрүү (%)']},
+      {n:'Арзандатуу',f:['Баасы','Арзандатуу (%)'],r:['Жаңы баа','Үнөмдөө']},
+      {n:'Салык (КНС)',f:['Сумма','Ставка (%)'],r:['Үстөк салык','Салык менен сумма','Ички салык','Салыксыз сумма']},
+      {n:'Айлык акы (таза)',f:['Жалпы айлык','Салык (%)','Башка кармоолор (%)'],r:['Жалпы кармоо','Таза айлык']},
+      {n:'Насыя (төлөм)',f:['Насыя суммасы','Жылдык пайыз (%)','Мөөнөт (ай)'],r:['Айлык төлөм','Жалпы төлөм','Ашыкча пайыз']}
+    ],
+    workNote:'Салык жана КНС ставкаларын колдонуудагы мыйзамдан текшериңиз.',
+    updTitle:'Жаңы жаңыртуу бар',updDesc:'Жаңы функциялар иштеши үчүн тиркемени жаңыртыңыз.',updBtn:'Жаңыртуу',
+    notesTitle:'🔔 Жаңыртуулар',notesClose:'Түшүнүктүү',
+    vTitle:'Сейф',vLock:'Кулпулоо',vtFiles:'Файлдар',vtSet:'Жөндөөлөр',
+    vAdd:'+ Файл кошуу',vOrigNote:'Түпнуска файл галереяда калат, аны өзүңүз өчүрүңүз.',
+    vCats:['🖼 Сүрөт','🎞 Видео','🎵 Аудио','📦 Тиркеме','📄 Документ'],
+    vEmpty:'Бул бөлүмдө азырынча файл жок.<br>«Файл кошуу» баскычын басыңыз.',
+    vOpen:'Ачуу',vDelConfirm:'Бул файл сейфтен өчүрүлсүнбү?',
+    vExport:'Экспорттоо',vClose:'Жабуу',
+    vForceWarn:'Баштапкы сырсөз (1234) жалпыга белгилүү. Өз сырсөзүңүздү коюңуз.',
+    vShieldH:'Экранды коргоо',vShieldDesc:'Тиркемеден чыкканда экран жабылат жана көчүрүү бөгөттөлөт.',
+    vApkNote:'Android тиркемесинде (APK) скриншотко тыюу салынган.',
+    vChgH:'Сырсөздү өзгөртүү',vCurPin:'Учурдагы сырсөз',vNewPin:'Жаңы сырсөз (4–8 сан)',vRepPin:'Жаңы сырсөздү кайталаңыз',vSave:'Сактоо',
+    vDecH:'Жалган сейф',vDecDesc:'Экинчи сырсөз өзүнчө бош сейфти ачат.',
+    vDecPin:'Жалган сейф сырсөзү (4–8 сан)',vDecBtn:'Түзүү же өзгөртүү',
+    vBkH:'Камдык көчүрмө',vBkDesc:'Шифрленген камдык файл түзүлөт. Аны коопсуз жерде сактаңыз.',
+    vBkBtn:'Көчүрмө түзүү',vBkPin:'Калыбына келтирүү сырсөзү',vRsBtn:'Файлдан калыбына келтирүү',
+    vHelpNote:'Сейфти ачуу: калькулятордо сырсөздү жазып «=» басыңыз. Баштапкы сырсөз: 1234.',
+    subTitle:'Сейфтин жылдык жазылуусу — 10 сомони',
+    subStep1:'1. 10 сомони которуңуз (366 күнгө):',
+    subBanks:'Банктар: <b>Душанбе Сити</b>, <b>Алиф</b>, <b>Эсхата</b>',
+    subOwner:'Алуучу: <b>Сирожиддин Н.С.</b>',
+    subAcc:'Эсеп:',subForeign:'Чет өлкөдөн / Visa карталар үчүн:',
+    subVisaTjs:'Visa (сомони):',subVisaUsd:'Visa ($ доллар):',
+    subCopy:'Көчүрүү',subCopied:'Көчүрүлдү ✓',
+    subStep2:'2. Чекти бизге жөнөтүңүз (бир баскычты басыңыз):',
+    subWa:'Чекти WhatsApp аркылуу жөнөтүү',subTg:'Чекти Telegram аркылуу жөнөтүү',
+    subCodeLbl:'366 күндүк ырастоо кодун киргизиңиз:',
+    subCodePh:'Мисалы: Q8M4-K2V9-5W1L',
+    subActBtn:'Ырастоо жана жандыруу (1 мүнөт)',
+    subWaitTitle:'Жандырылууда...',subSec:'секунд',
+    subWaitDesc:'Сейф 1 мүнөттөн кийин 366 күнгө жандырылат.'
+  },
+  kk:{
+    title:'Калькулятор',brand:'Боэътимод Гурух',
+    nav:['Калькулятор','Валюта','Бірліктер','Жұмыс'],
+    histClear:'Тазалау',histEmpty:'Тарих бос.',
+    srcM:'Нарық',srcN:'Ұлттық банк',loading:'Жүктелуде...',updating:'Жаңартылуда...',
+    stNbtOk:'Тәжікстан Ұлттық банкінің ресми бағамы',stNbtDate:' · күні: ',
+    stNbtCached:'Жаңартылмады. Сақталған бағам',stNbtFail:'Ұлттық банк бағамы қолжетімсіз. Нарық бағамы көрсетілді.',
+    stMktOk:'Нарық бағамы · жаңартылды: ',stMktCur:' валюта',
+    stMktCached:'Интернет жоқ. Соңғы сақталған бағам көрсетілуде.',stMktNone:'Интернет және сақталған бағам жоқ.',
+    uCats:['Ұзындық','Салмақ','Аудан','Көлем','Температура'],
+    uUnits:{
+      'мм':'мм','см':'см','м':'м','км':'км','дюйм':'дюйм','фут':'фут','мил':'миля',
+      'г':'г','кг':'кг','тонна':'тонна','фунт':'фунт','унсия':'унция',
+      'м²':'м²','км²':'км²','га':'га','сотих':'сотық','акр':'акр',
+      'мл':'мл','литр':'литр','м³':'м³','галлон':'галлон',
+      '°C':'°C','°F':'°F','K':'K'
+    },
+    wTools:[
+      {n:'Пайыз: Y санынан X%',f:['Пайыз (%)','Сан'],r:['Нәтиже']},
+      {n:'Өсу немесе кему (%)',f:['Бастапқы мән','Жаңа мән'],r:['Өзгеріс (%)']},
+      {n:'Жеңілдік',f:['Бағасы','Жеңілдік (%)'],r:['Жаңа баға','Үнемдеу']},
+      {n:'Салық (ҚҚС)',f:['Сома','Мөлшерлеме (%)'],r:['Үстеме салық','Салықпен сома','Ішкі салық','Салықсыз сома']},
+      {n:'Жалақы (таза)',f:['Жалпы жалақы','Салық (%)','Басқа ұсталымдар (%)'],r:['Барлық ұсталым','Таза жалақы']},
+      {n:'Несие (төлем)',f:['Несие сомасы','Жылдық пайыз (%)','Мерзім (ай)'],r:['Айлық төлем','Жалпы төлем','Артық төлем']}
+    ],
+    workNote:'Салық және ҚҚС мөлшерлемелерін қолданыстағы заңнамадан тексеріңіз.',
+    updTitle:'Жаңа жаңарту бар',updDesc:'Жаңа мүмкіндіктер жұмыс істеуі үшін қолданбаны жаңартыңыз.',updBtn:'Жаңарту',
+    notesTitle:'🔔 Жаңартулар',notesClose:'Түсінікті',
+    vTitle:'Сейф',vLock:'Құлыптау',vtFiles:'Файлдар',vtSet:'Баптаулар',
+    vAdd:'+ Файл қосу',vOrigNote:'Түпнұсқа файл галереяда қалады, оны өзіңіз өшіріңіз.',
+    vCats:['🖼 Сурет','🎞 Видео','🎵 Аудио','📦 Қосымша','📄 Құжат'],
+    vEmpty:'Бұл бөлімде әзірге файл жоқ.<br>«Файл қосу» түймесін басыңыз.',
+    vOpen:'Ашу',vDelConfirm:'Бұл файл сейфтен өшірілсін бе?',
+    vExport:'Экспорттау',vClose:'Жабу',
+    vForceWarn:'Әдепкі құпиясөз (1234) жалпыға ортақ. Өз құпиясөзіңізді орнатыңыз.',
+    vShieldH:'Экранды қорғау',vShieldDesc:'Қолданбадан шыққанда экран жабылады және көшіру бұғатталады.',
+    vApkNote:'Android қолданбасында (APK) скриншот жасауға тыйым салынған.',
+    vChgH:'Құпиясөзді өзгерту',vCurPin:'Ағымдағы құпиясөз',vNewPin:'Жаңа құпиясөз (4–8 сан)',vRepPin:'Жаңа құпиясөзді қайталаңыз',vSave:'Сақтау',
+    vDecH:'Жалған сейф',vDecDesc:'Екінші құпиясөз бөлек бос сейфті ашады.',
+    vDecPin:'Жалған сейф құпиясөзі (4–8 сан)',vDecBtn:'Жасау немесе өзгерту',
+    vBkH:'Сақтық көшірме',vBkDesc:'Шифрланған сақтық файл жасалады. Оны қауіпсіз жерде сақтаңыз.',
+    vBkBtn:'Көшірме жасау',vBkPin:'Қалпына келтіру құпиясөзі',vRsBtn:'Файлдан қалпына келтіру',
+    vHelpNote:'Сейфті ашу: калькуляторда құпиясөзді теріп «=» басыңыз. Әдепкі құпиясөз: 1234.',
+    subTitle:'Сейфтің жылдық жазылымы — 10 сомони',
+    subStep1:'1. 10 сомони аударыңыз (366 күнге):',
+    subBanks:'Банктер: <b>Душанбе Сити</b>, <b>Алиф</b>, <b>Эсхата</b>',
+    subOwner:'Алушы: <b>Сирожиддин Н.С.</b>',
+    subAcc:'Шот:',subForeign:'Шетелден / Visa карталар үшін:',
+    subVisaTjs:'Visa (сомони):',subVisaUsd:'Visa ($ доллар):',
+    subCopy:'Көшіру',subCopied:'Көшірілді ✓',
+    subStep2:'2. Түбіртекті бізге жіберіңіз (бір түймені басыңыз):',
+    subWa:'Түбіртекті WhatsApp арқылы жіберу',subTg:'Түбіртекті Telegram арқылы жіберу',
+    subCodeLbl:'366 күндік растау кодын енгізіңіз:',
+    subCodePh:'Мысалы: Q8M4-K2V9-5W1L',
+    subActBtn:'Растау және белсендіру (1 минут)',
+    subWaitTitle:'Белсендірілуде...',subSec:'секунд',
+    subWaitDesc:'Сейф 1 минуттан кейін 366 күнге белсендіріледі.'
+  }
+};
+
+let CUR_LANG = store.get('app_lang') || 'tg';
+if (!I18N[CUR_LANG]) CUR_LANG = 'tg';
+const T = () => I18N[CUR_LANG] || I18N.tg;
+
+function renderLangSheet() {
+  const box = $('langList');
+  box.innerHTML = '';
+  LANGS.forEach(l => {
+    const row = document.createElement('div');
+    row.className = 'lang-item' + (l.code === CUR_LANG ? ' on' : '');
+    row.dir = l.dir;
+    row.innerHTML = `<div class="lang-left"><span class="lang-flag">${l.flag}</span><span>${l.name}</span></div><div class="lang-radio"></div>`;
+    row.onclick = () => {
+      CUR_LANG = l.code;
+      store.set('app_lang', CUR_LANG);
+      $('lang-modal').classList.remove('on');
+      applyLanguage();
+    };
+    box.appendChild(row);
+  });
+}
+
+$('langBtn').onclick = () => {
+  renderLangSheet();
+  $('lang-modal').classList.add('on');
+};
+$('lang-modal').onclick = e => {
+  if (e.target === $('lang-modal')) $('lang-modal').classList.remove('on');
+};
 
 /* tabs */
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
@@ -268,8 +856,8 @@ let H=store.get('hist')||[];
 function addH(a,b){H.unshift([a,b]);H=H.slice(0,40);store.set('hist',H)}
 function renderH(){
   const h=$('hist');h.innerHTML='';
-  const c=document.createElement('button');c.className='pill';c.textContent='Тоза кардан';c.onclick=()=>{H=[];store.set('hist',H);renderH()};h.appendChild(c);
-  if(!H.length){const d=document.createElement('div');d.className='empty';d.textContent='Таърих холӣ аст.';h.appendChild(d)}
+  const c=document.createElement('button');c.className='pill';c.textContent=T().histClear;c.onclick=()=>{H=[];store.set('hist',H);renderH()};h.appendChild(c);
+  if(!H.length){const d=document.createElement('div');d.className='empty';d.textContent=T().histEmpty;h.appendChild(d)}
   H.forEach(([a,b])=>{
     const d=document.createElement('div');d.className='hi';
     const x=document.createElement('div');x.className='ha';x.textContent=a;
@@ -301,12 +889,16 @@ const show=n=>{if(!isFinite(n))return '';const a=Math.abs(n);const d=a>=100?2:a>
 /* ---------- currency ---------- */
 let rates=null,cin='100',cact=0;
 const cur=['CNY','TJS','USD'];
-const dn=(()=>{try{return new Intl.DisplayNames(['tg','ru','en'],{type:'currency'})}catch(e){return null}})();
-const nm=c=>{try{return dn?dn.of(c):c}catch(e){return c}};
+function getCurrencyName(c){
+  try{
+    const d=new Intl.DisplayNames([CUR_LANG,'tg','ru','en'],{type:'currency'});
+    return d.of(c)||c;
+  }catch(e){return c}
+}
 function fillCur(){
   const codes=Object.keys(rates).sort();
   [0,1,2].forEach(i=>{const s=$('s'+i);const keep=s.value||cur[i];
-    s.innerHTML=codes.map(c=>`<option value="${c}">${c} — ${nm(c)}</option>`).join('');
+    s.innerHTML=codes.map(c=>`<option value="${c}">${c} — ${getCurrencyName(c)}</option>`).join('');
     s.value=keep in rates?keep:codes[0];s.onchange=()=>{cur[i]=s.value;store.set('cur',cur);renderCur()};});
   [0,1,2].forEach(i=>$('r'+i).onclick=()=>{cact=i;cin='';renderCur()});
 }
@@ -332,23 +924,23 @@ async function loadNBT(){
 }
 function pick(){rates=(SRC==='n'&&ratesN)?ratesN:ratesM;if(rates)init();$('sm').classList.toggle('on',SRC==='m');$('sn').classList.toggle('on',SRC==='n')}
 function setSt(okM,okN){
-  const st=$('cst');st.className='st';
+  const st=$('cst');st.className='st';const tr=T();
   if(SRC==='n'){
     const sn=store.get('nbt');
-    if(ratesN&&okN)st.textContent='Нархи расмии Бонки миллии Тоҷикистон'+(sn&&sn.d?' · сана: '+sn.d:'');
-    else if(ratesN){st.className='st bad';st.textContent='Нав нашуд. Нархи захирашудаи Бонки миллӣ ('+(sn?sn.t:'')+')'}
-    else{st.className='st bad';st.textContent='Нархи Бонки миллӣ дастрас нашуд. Нархи бозор нишон дода мешавад.'}
+    if(ratesN&&okN)st.textContent=tr.stNbtOk+(sn&&sn.d?tr.stNbtDate+sn.d:'');
+    else if(ratesN){st.className='st bad';st.textContent=tr.stNbtCached+(sn&&sn.t?' ('+sn.t+')':'')}
+    else{st.className='st bad';st.textContent=tr.stNbtFail}
   }else{
     const sm=store.get('rates');
-    if(okM)st.textContent='Нархи бозор · навсозӣ шуд: '+(sm?sm.t:'')+' · '+Object.keys(ratesM).length+' асъор';
-    else if(ratesM){st.className='st bad';st.textContent='Интернет нест. Нархи охирин ('+(sm?sm.t:'')+') нишон дода мешавад.'}
-    else{st.className='st bad';st.textContent='Интернет нест ва нархи захирашуда вуҷуд надорад. Бо интернет кушоед.'}
+    if(okM)st.textContent=tr.stMktOk+(sm?sm.t:'')+' · '+Object.keys(ratesM).length+tr.stMktCur;
+    else if(ratesM){st.className='st bad';st.textContent=tr.stMktCached+(sm&&sm.t?' ('+sm.t+')':'')}
+    else{st.className='st bad';st.textContent=tr.stMktNone}
   }
 }
 async function loadRates(){
   const sm=store.get('rates'),sn=store.get('nbt');
   if(sm&&!ratesM)ratesM=sm.r;if(sn&&!ratesN)ratesN=sn.r;
-  pick();if(rates)$('cst').textContent='Навсозӣ...';
+  pick();if(rates)$('cst').textContent=T().updating;
   let okM=false;
   try{const r=await fetch('https://open.er-api.com/v6/latest/USD',{cache:'no-store'});const j=await r.json();if(j.result!=='success')throw 0;ratesM=j.rates;store.set('rates',{r:ratesM,t:new Date().toLocaleString('ru-RU')});okM=true}catch(e){}
   const okN=await loadNBT();
@@ -372,6 +964,7 @@ function init(){
 }
 
 /* ---------- units ---------- */
+const U_KEYS=['Дарозӣ','Вазн','Масоҳат','Ҳаҷм','Ҳарорат'];
 const U={
  'Дарозӣ':{'мм':.001,'см':.01,'м':1,'км':1000,'дюйм':.0254,'фут':.3048,'мил':1609.344},
  'Вазн':{'г':.001,'кг':1,'тонна':1000,'фунт':.45359237,'унсия':.028349523},
@@ -380,11 +973,21 @@ const U={
  'Ҳарорат':{'°C':0,'°F':0,'K':0}
 };
 let ucat='Дарозӣ',uin='1';
-$('cat').innerHTML=Object.keys(U).map(k=>`<option>${k}</option>`).join('');
+function renderUnitCats(){
+  const tr=T();
+  const prevIdx=$('cat').selectedIndex>=0?$('cat').selectedIndex:0;
+  $('cat').innerHTML=U_KEYS.map((k,i)=>`<option value="${k}">${tr.uCats[i]||k}</option>`).join('');
+  $('cat').selectedIndex=prevIdx;
+  ucat=$('cat').value;
+}
 $('cat').onchange=()=>{ucat=$('cat').value;fillU()};
-function fillU(){
-  const o=Object.keys(U[ucat]).map(k=>`<option>${k}</option>`).join('');
-  $('us0').innerHTML=o;$('us1').innerHTML=o;$('us1').selectedIndex=Math.min(2,Object.keys(U[ucat]).length-1);
+function fillU(keepSel){
+  const tr=T();
+  const s0=$('us0').value,s1=$('us1').value;
+  const o=Object.keys(U[ucat]).map(k=>`<option value="${k}">${tr.uUnits[k]||k}</option>`).join('');
+  $('us0').innerHTML=o;$('us1').innerHTML=o;
+  if(keepSel&&s0 in U[ucat]&&s1 in U[ucat]){$('us0').value=s0;$('us1').value=s1}
+  else{$('us1').selectedIndex=Math.min(2,Object.keys(U[ucat]).length-1)}
   $('us0').onchange=$('us1').onchange=renderU;renderU();
 }
 function conv(v,a,b){
@@ -399,39 +1002,47 @@ function renderU(){
   $('uv1').textContent=show(conv(num(uin),$('us0').value,$('us1').value));
 }
 makePad($('up'),t=>{uin=edit(uin,t);renderU()},'00');
+renderUnitCats();
 fillU();
 loadRates();
 
 /* ---------- work tools ---------- */
-const WT=[
- {n:'Фоиз: X% аз Y',f:[['Фоиз (%)','p'],['Адад','y']],c:v=>[['Натиҷа',v.y*v.p/100]]},
- {n:'Афзоиш ё кам шудан (%)',f:[['Қимати аввал','a'],['Қимати нав','b']],c:v=>v.a?[['Тағйирёбӣ (%)',(v.b-v.a)/v.a*100]]:[]},
- {n:'Тахфиф',f:[['Нарх','a'],['Тахфиф (%)','p']],c:v=>[['Нархи нав',v.a*(1-v.p/100)],['Сарфа',v.a*v.p/100]]},
- {n:'Андоз (НДС)',f:[['Маблағ','a'],['Ставка (%)','p']],c:v=>[['Андоз болои маблағ',v.a*v.p/100],['Маблағ бо андоз',v.a*(1+v.p/100)],['Андози дохили маблағ',v.a-v.a/(1+v.p/100)],['Маблағ бе андоз',v.a/(1+v.p/100)]]},
- {n:'Маош (холис)',f:[['Маоши умумӣ','a'],['Андоз (%)','p'],['Ушри дигар (%)','q']],c:v=>{const d=v.a*(v.p+v.q)/100;return [['Ҷамъи ушр',d],['Маоши холис',v.a-d]]}},
- {n:'Қарз (пардохти баробар)',f:[['Маблағи қарз','a'],['Фоизи солона (%)','r'],['Мӯҳлат (моҳ)','n']],c:v=>{if(!v.a||!v.n)return [];const r=v.r/1200;const p=r?v.a*r/(1-Math.pow(1+r,-v.n)):v.a/v.n;return [['Пардохти моҳона',p],['Ҷамъи пардохт',p*v.n],['Зиёдатӣ (фоиз)',p*v.n-v.a]]}}
+const WT_CALC=[
+ {k:['p','y'],c:v=>[v.y*v.p/100]},
+ {k:['a','b'],c:v=>v.a?[(v.b-v.a)/v.a*100]:[]},
+ {k:['a','p'],c:v=>[v.a*(1-v.p/100),v.a*v.p/100]},
+ {k:['a','p'],c:v=>[v.a*v.p/100,v.a*(1+v.p/100),v.a-v.a/(1+v.p/100),v.a/(1+v.p/100)]},
+ {k:['a','p','q'],c:v=>{const d=v.a*(v.p+v.q)/100;return [d,v.a-d]}},
+ {k:['a','r','n'],c:v=>{if(!v.a||!v.n)return [];const r=v.r/1200;const p=r?v.a*r/(1-Math.pow(1+r,-v.n)):v.a/v.n;return [p,p*v.n,p*v.n-v.a]}}
 ];
 let wi=0;const TV=store.get('tv')||{};
 const n2=v=>{const x=parseFloat(String(v).replace(/\s/g,'').replace(',','.'));return isNaN(x)?0:x};
 const f2=n=>isFinite(n)?n.toLocaleString('en-US',{maximumFractionDigits:2}).replace(/,/g,' ').replace('.',','):'—';
-$('wsel').innerHTML=WT.map((t,i)=>`<option value="${i}">${t.n}</option>`).join('');
+function renderWorkSelect(){
+  const tr=T();
+  $('wsel').innerHTML=tr.wTools.map((t,i)=>`<option value="${i}">${t.n}</option>`).join('');
+  $('wsel').value=String(wi);
+}
 $('wsel').onchange=()=>{wi=+$('wsel').value;buildW()};
 function buildW(){
-  const t=WT[wi],box=$('wf');box.innerHTML='';
-  t.f.forEach(([l,k])=>{
-    const lb=document.createElement('div');lb.className='lb';lb.textContent=l;
-    const i=document.createElement('input');i.inputMode='decimal';i.id='w_'+k;i.value=TV[t.n+k]||'';
-    i.oninput=()=>{TV[t.n+k]=i.value;store.set('tv',TV);calcW()};
+  const tr=T(),wt=tr.wTools[wi],keys=WT_CALC[wi].k,box=$('wf');box.innerHTML='';
+  keys.forEach((k,idx)=>{
+    const lb=document.createElement('div');lb.className='lb';lb.textContent=wt.f[idx];
+    const i=document.createElement('input');i.inputMode='decimal';i.id='w_'+k;i.value=TV[wi+'_'+k]||'';
+    i.oninput=()=>{TV[wi+'_'+k]=i.value;store.set('tv',TV);calcW()};
     box.append(lb,i);
   });
   calcW();
 }
 function calcW(){
-  const t=WT[wi],v={};t.f.forEach(([l,k])=>v[k]=n2($('w_'+k).value));
+  const tr=T(),wt=tr.wTools[wi],keys=WT_CALC[wi].k,v={};
+  keys.forEach(k=>v[k]=n2($('w_'+k).value));
   const box=$('wr');box.innerHTML='';
-  if(!t.f.some(([l,k])=>$('w_'+k).value.trim()))return;
-  t.c(v).forEach(([l,x])=>{const r=document.createElement('div');r.className='rs';r.innerHTML='<span></span><b></b>';r.children[0].textContent=l;r.children[1].textContent=f2(x);box.appendChild(r)});
+  if(!keys.some(k=>$('w_'+k).value.trim()))return;
+  const vals=WT_CALC[wi].c(v);
+  vals.forEach((x,idx)=>{const r=document.createElement('div');r.className='rs';r.innerHTML='<span></span><b></b>';r.children[0].textContent=wt.r[idx];r.children[1].textContent=f2(x);box.appendChild(r)});
 }
+renderWorkSelect();
 buildW();
 
 /* ---------- vault: code + encryption ---------- */
@@ -493,13 +1104,13 @@ async function listMeta(){
 const MAXF=300e6,WARNF=100e6;
 async function storageInfo(){
   const el=$('vstat');
-  try{const e=await navigator.storage.estimate();el.textContent=e.quota?'Ҷой: '+sz(e.usage)+' аз '+sz(e.quota)+' истифода шуд.':''}catch(x){el.textContent=''}
+  try{const e=await navigator.storage.estimate();el.textContent=e.quota?sz(e.usage)+' / '+sz(e.quota):''}catch(x){el.textContent=''}
 }
 async function addFiles(list){
   for(const f of list){
-    if(f.size>MAXF){alert('«'+f.name+'» хеле калон аст (зиёда аз 300 МБ) ва ба сейф андохта намешавад.');continue}
-    if(f.size>WARNF&&!confirm('«'+f.name+'» калон аст ('+sz(f.size)+'). Ин метавонад телефонро суст кунад. Давом диҳем?'))continue;
-    try{const e=await navigator.storage.estimate();if(e.quota&&e.quota-e.usage<f.size*1.3){alert('Ҷой кифоя нест барои «'+f.name+'».');continue}}catch(x){}
+    if(f.size>MAXF){alert('«'+f.name+'» > 300 MB');continue}
+    if(f.size>WARNF&&!confirm('«'+f.name+'» ('+sz(f.size)+')?'))continue;
+    try{const e=await navigator.storage.estimate();if(e.quota&&e.quota-e.usage<f.size*1.3){alert('Not enough space: «'+f.name+'»');continue}}catch(x){}
     const buf=await f.arrayBuffer();let data=buf,iv=null;
     if(hasC){iv=crypto.getRandomValues(new Uint8Array(12));data=await crypto.subtle.encrypt({name:'AES-GCM',iv},KEY,buf)}
     await dbDo('readwrite',s=>s.put({id:Date.now()+Math.random(),name:f.name,type:f.type,size:f.size,iv,data,cat:CAT,v:VID,t:Date.now()}));
@@ -511,23 +1122,23 @@ async function readFile(id){
   const buf=hasC&&v.iv?await crypto.subtle.decrypt({name:'AES-GCM',iv:v.iv},KEY,v.data):v.data;
   return {v,blob:new Blob([buf],{type:v.type||'application/octet-stream'})};
 }
-const sz=n=>n>1e6?(n/1e6).toFixed(1)+' МБ':Math.max(1,Math.round(n/1e3))+' КБ';
+const sz=n=>n>1e6?(n/1e6).toFixed(1)+' MB':Math.max(1,Math.round(n/1e3))+' KB';
 const icon=t=>t.startsWith('image/')?'🖼':t.startsWith('video/')?'🎞':t.startsWith('audio/')?'🎵':t==='application/pdf'?'📄':'📁';
 async function renderFiles(){
   storageInfo();
-  const box=$('flist');box.innerHTML='';
+  const tr=T(),box=$('flist');box.innerHTML='';
   let items=[];
-  try{items=await listMeta()}catch(e){box.innerHTML='<div class="empty">Нигоҳдорӣ дар ин браузер кор намекунад.</div>';return}
+  try{items=await listMeta()}catch(e){box.innerHTML='<div class="empty">Storage error.</div>';return}
   items=items.filter(i=>(i.v||'r')===VID&&(i.cat||guess(i.type||''))===CAT);
-  if(!items.length){box.innerHTML='<div class="empty">Дар ин бахш ҳоло файл нест.<br>Бо тугмаи «Илова кардани файл» илова кунед.</div>';return}
+  if(!items.length){box.innerHTML=`<div class="empty">${tr.vEmpty}</div>`;return}
   items.sort((a,b)=>b.t-a.t).forEach(it=>{
     const r=document.createElement('div');r.className='fi';
     r.innerHTML='<div class="ic"></div><div class="nm"><b></b><small></small></div>';
     r.querySelector('.ic').textContent=icon(it.type||'');
     r.querySelector('b').textContent=it.name;
     r.querySelector('small').textContent=sz(it.size);
-    const o=document.createElement('button');o.textContent='Кушодан';o.onclick=()=>viewFile(it.id);
-    const d=document.createElement('button');d.textContent='🗑';d.onclick=async()=>{if(confirm('Ин файл аз сейф нест карда шавад?')){await dbDo('readwrite',s=>s.delete(it.id));renderFiles()}};
+    const o=document.createElement('button');o.textContent=tr.vOpen;o.onclick=()=>viewFile(it.id);
+    const d=document.createElement('button');d.textContent='🗑';d.onclick=async()=>{if(confirm(tr.vDelConfirm)){await dbDo('readwrite',s=>s.delete(it.id));renderFiles()}};
     r.appendChild(o);r.appendChild(d);box.appendChild(r);
   });
 }
@@ -540,10 +1151,10 @@ async function viewFile(id){
     if(t.startsWith('image/')){el=document.createElement('img')}
     else if(t.startsWith('video/')){el=document.createElement('video');el.controls=true;el.playsInline=true}
     else if(t.startsWith('audio/')){el=document.createElement('audio');el.controls=true}
-    else{el=document.createElement('a');el.className='pill a';el.textContent='Зеркашӣ: '+v.name;el.download=v.name}
+    else{el=document.createElement('a');el.className='pill a';el.textContent=v.name;el.download=v.name}
     if(el.tagName==='A')el.href=vurl;else el.src=vurl;
     b.appendChild(el);$('viewer').classList.add('on');
-  }catch(e){alert('Кушодан нашуд.')}
+  }catch(e){alert('Error')}
 }
 $('vclose').onclick=closeViewer;
 function closeViewer(){curBlob=null;$('viewer').classList.remove('on');$('vbody').innerHTML='';if(vurl){URL.revokeObjectURL(vurl);vurl=null}}
@@ -555,8 +1166,8 @@ function openVault(){
   $('vault').classList.toggle('dec',VID==='d');
   const force=VID==='r'&&!!store.get('vdef');
   $('vault').classList.toggle('force',force);showPanel(force?'vs':'vf');
-  $('vwarn').innerHTML=hasC?'':'<div class="warn">Дар ин ҳолат браузер рамзгузориро дастгирӣ намекунад, файлҳо бе рамзгузорӣ нигоҳ дошта мешаванд. Файлро аз «Файлҳо» ё сайти худатон кушоед.</div>';
-  $('sinfo').textContent=hasC?'Файлҳо бо рамзгузории AES-256 дар худи телефон нигоҳ дошта мешаванд.':'Рамзгузорӣ дар ин ҳолат фаъол нест.';
+  $('vwarn').innerHTML=hasC?'':'<div class="warn">AES-256 unavailable in this browser context.</div>';
+  $('sinfo').textContent=hasC?'AES-256':'';
   if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
   buildCats();testStore();
   renderFiles();
@@ -568,31 +1179,31 @@ document.querySelectorAll('.vt button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.vt button,.vp').forEach(x=>x.classList.remove('on'));
   b.classList.add('on');$(b.dataset.p).classList.add('on');
 });
-const CATS=[['img','🖼 Сурат','image/*'],['vid','🎞 Видео','video/*'],['aud','🎵 Мусиқӣ ва овоз','audio/*'],['app','📦 Барнома','.apk,.xapk,.exe,.msi,.zip,.rar,.7z'],['doc','📄 Ҳуҷҷат','']];
+const CATS=[['img','image/*'],['vid','video/*'],['aud','audio/*'],['app','.apk,.xapk,.exe,.msi,.zip,.rar,.7z'],['doc','']];
 let CAT='img';
 const guess=t=>t.startsWith('image/')?'img':t.startsWith('video/')?'vid':t.startsWith('audio/')?'aud':'doc';
 function buildCats(){
-  const c=$('cats');c.innerHTML='';
-  CATS.forEach(([k,n])=>{const b=document.createElement('button');b.textContent=n;b.className=k===CAT?'on':'';b.onclick=()=>{CAT=k;buildCats();renderFiles()};c.appendChild(b)});
+  const tr=T(),c=$('cats');c.innerHTML='';
+  CATS.forEach(([k],idx)=>{const b=document.createElement('button');b.textContent=tr.vCats[idx];b.className=k===CAT?'on':'';b.onclick=()=>{CAT=k;buildCats();renderFiles()};c.appendChild(b)});
 }
 async function testStore(){
-  try{await dbp;await listMeta()}catch(e){$('vwarn').innerHTML+='<div class="warn" style="background:#4a1a1a;color:#ffb4ab">Нигоҳдорӣ дар ин ҳолат кор намекунад ва файлҳо захира намешаванд. Файлро аз суроғаи доимӣ (сайт) кушоед, на аз «content://».</div>'}
+  try{await dbp;await listMeta()}catch(e){}
 }
-$('addb').onclick=()=>{const a=CATS.find(c=>c[0]===CAT)[2];if(a)$('fin').setAttribute('accept',a);else $('fin').removeAttribute('accept');$('fin').click()};
-$('fin').onchange=async()=>{const l=[...$('fin').files];$('fin').value='';try{await addFiles(l)}catch(e){alert('Захира нашуд: '+(e&&e.message?e.message:e)+'\n\nАгар файл аз «content://» кушода шуда бошад, браузер нигоҳдориро манъ мекунад.')}};
+$('addb').onclick=()=>{const a=CATS.find(c=>c[0]===CAT)[1];if(a)$('fin').setAttribute('accept',a);else $('fin').removeAttribute('accept');$('fin').click()};
+$('fin').onchange=async()=>{const l=[...$('fin').files];$('fin').value='';try{await addFiles(l)}catch(e){alert('Error: '+(e&&e.message?e.message:e))}};
 $('chg').onclick=async()=>{
   const m=$('cm');m.style.color='#ff8a80';
   const o=$('oc').value,n=$('nc').value,r=$('rc').value;
-  if(!(await tryKey(o,VID))){m.textContent='Рамзи ҳозира нодуруст аст.';return}
-  if(!/^\d{4,8}$/.test(n)){m.textContent='Рамзи нав бояд 4 то 8 рақам бошад.';return}
-  if(n!==r){m.textContent='Рамзи нав ва такрор мувофиқ нестанд.';return}
-  if(n===o){m.textContent='Рамзи нав бояд аз рамзи ҳозира фарқ кунад.';return}
-  if(/^(\d)\1+$/.test(n)||['1234','4321','123456','12345678','1212'].includes(n)){m.textContent='Рамзи хеле осон аст. Рамзи мураккабтар интихоб кунед.';return}
-  if(await tryKey(n,VID==='r'?'d':'r')){m.textContent='Рамзи дигар интихоб кунед.';return}
+  if(!(await tryKey(o,VID))){m.textContent='Invalid PIN.';return}
+  if(!/^\d{4,8}$/.test(n)){m.textContent='4–8 digits required.';return}
+  if(n!==r){m.textContent='PIN mismatch.';return}
+  if(n===o){m.textContent='Must differ from current PIN.';return}
+  if(/^(\d)\1+$/.test(n)||['1234','4321','123456','12345678','1212'].includes(n)){m.textContent='Too simple.';return}
+  if(await tryKey(n,VID==='r'?'d':'r')){m.textContent='Choose another PIN.';return}
   if(await setupCode(n,VID)){
     if(VID==='r'&&store.get('vdef')){store.set('vdef',false);$('vault').classList.remove('force');showPanel('vf')}
-    m.style.color='#8be28b';m.textContent='Рамз иваз шуд.';['oc','nc','rc'].forEach(i=>$(i).value='');
-  }else m.textContent='Захира нашуд. Нигоҳдории браузер кор намекунад.';
+    m.style.color='#8be28b';m.textContent='OK ✓';['oc','nc','rc'].forEach(i=>$(i).value='');
+  }else m.textContent='Storage error.';
 };
 
 /* ---------- decoy vault ---------- */
@@ -604,11 +1215,11 @@ async function purge(id){
 }
 $('dgo').onclick=async()=>{
   const m=$('dm');m.style.color='#ff8a80';const n=$('dc').value;
-  if(!/^\d{4,8}$/.test(n)){m.textContent='Рамз бояд 4 то 8 рақам бошад.';return}
-  if(await tryKey(n,'r')){m.textContent='Рамзи дигар интихоб кунед.';return}
-  if(store.get('vd')){if(!confirm('Сейфи қалбакии пешина бо файлҳояш нест карда мешавад. Давом диҳем?'))return;await purge('d')}
-  if(await setupCode(n,'d')){m.style.color='#8be28b';m.textContent='Сейфи қалбакӣ омода шуд.';$('dc').value=''}
-  else m.textContent='Захира нашуд.';
+  if(!/^\d{4,8}$/.test(n)){m.textContent='4–8 digits required.';return}
+  if(await tryKey(n,'r')){m.textContent='Choose another PIN.';return}
+  if(store.get('vd')){if(!confirm('Overwrite previous decoy vault?'))return;await purge('d')}
+  if(await setupCode(n,'d')){m.style.color='#8be28b';m.textContent='OK ✓';$('dc').value=''}
+  else m.textContent='Storage error.';
 };
 
 /* ---------- backup ---------- */
@@ -619,8 +1230,8 @@ async function allFull(){
     r.onerror=()=>rej(r.error)});
 }
 async function backup(){
-  if(!hasC)throw new Error('рамзгузорӣ дастрас нест');
-  const fs=await allFull();if(!fs.length)throw new Error('сейф холӣ аст');
+  if(!hasC)throw new Error('no crypto');
+  const fs=await allFull();if(!fs.length)throw new Error('empty');
   const hd={v:1,m:store.get(MK[VID]),f:fs.map(f=>({n:f.name,t:f.type,s:f.size,c:f.cat,i:b64(f.iv),l:f.data.byteLength}))};
   const h=te.encode(JSON.stringify(hd));const len=new Uint8Array(4);new DataView(len.buffer).setUint32(0,h.length);
   const blob=new Blob([len,h,...fs.map(f=>f.data)],{type:'application/octet-stream'});
@@ -640,16 +1251,16 @@ async function restore(file,code){
   }
   return n;
 }
-$('bkb').onclick=async()=>{const m=$('bm');m.style.color='#ff8a80';try{await backup();m.style.color='#8be28b';m.textContent='Файли нусха зеркашӣ шуд.'}catch(e){m.textContent='Нусха нашуд: '+(e.message||e)}};
-$('rsb').onclick=()=>{const m=$('bm');m.style.color='#ff8a80';if(!$('bc').value){m.textContent='Аввал рамзи нусхаро нависед.';return}$('rin').click()};
+$('bkb').onclick=async()=>{const m=$('bm');m.style.color='#ff8a80';try{await backup();m.style.color='#8be28b';m.textContent='OK ✓'}catch(e){m.textContent='Error: '+(e.message||e)}};
+$('rsb').onclick=()=>{const m=$('bm');m.style.color='#ff8a80';if(!$('bc').value){m.textContent='Enter password.';return}$('rin').click()};
 $('rin').onchange=async()=>{
   const f=$('rin').files[0];$('rin').value='';if(!f)return;const m=$('bm');m.style.color='#ff8a80';
-  try{const n=await restore(f,$('bc').value);m.style.color='#8be28b';m.textContent=n+' файл барқарор шуд.';$('bc').value='';renderFiles()}
-  catch(e){m.textContent='Барқарор нашуд: рамз ё файл нодуруст аст.'}
+  try{const n=await restore(f,$('bc').value);m.style.color='#8be28b';m.textContent=n+' ✓';$('bc').value='';renderFiles()}
+  catch(e){m.textContent='Error.'}
 };
 
 /* ---------- notes, update check, export ---------- */
-const APPV=(document.querySelector('meta[name="app-version"]')||{}).content||'1.1';
+const APPV=(document.querySelector('meta[name="app-version"]')||{}).content||'1.2';
 const HOSTED=/^https?:$/.test(location.protocol)&&location.hostname!=='localhost'&&location.hostname!=='127.0.0.1';
 const NOTES_URL='https://sirojcontent.github.io/Calculator/notes.json';
 let NOTES={v:APPV,items:['Калкулятор, асъор, воҳидҳо ва асбобҳои корӣ беҳтар шуданд.']};
@@ -735,10 +1346,10 @@ async function saveBlob(blob,name){
   name=String(name||'file').replace(/[\\\/:*?"<>|]/g,'_');
   if(native){
     const P=CAP.Plugins||{};
-    if(!P.Filesystem||!P.Share)throw new Error('плагини Filesystem/Share насб нашудааст');
+    if(!P.Filesystem||!P.Share)throw new Error('Filesystem/Share missing');
     const data=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=()=>rej(r.error);r.readAsDataURL(blob)});
     const w=await P.Filesystem.writeFile({path:'export/'+name,data,directory:'CACHE',recursive:true});
-    await P.Share.share({title:name,url:w.uri,dialogTitle:'Нигоҳ доштан'});
+    await P.Share.share({title:name,url:w.uri,dialogTitle:'Save'});
     return;
   }
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
@@ -747,8 +1358,8 @@ async function saveBlob(blob,name){
 function cleanExport(){try{if(native&&CAP.Plugins&&CAP.Plugins.Filesystem)CAP.Plugins.Filesystem.rmdir({path:'export',directory:'CACHE',recursive:true}).catch(()=>{})}catch(e){}}
 $('vexport').onclick=async()=>{
   if(!curBlob)return;
-  if(!confirm('Нусхаи файл бе рамзгузорӣ берун меравад ва дар галерея ё папкаи телефон намоён мешавад. Давом диҳем?'))return;
-  try{await saveBlob(curBlob,curName)}catch(e){alert('Бровардан нашуд: '+(e&&e.message?e.message:e))}
+  if(!confirm('Export unencrypted file?'))return;
+  try{await saveBlob(curBlob,curName)}catch(e){alert('Error: '+(e&&e.message?e.message:e))}
 };
 
 /* ---------- screen shield ---------- */
@@ -763,6 +1374,80 @@ window.addEventListener('blur',()=>cov(true));
 window.addEventListener('focus',()=>cov(false));
 window.addEventListener('pageshow',()=>cov(false));
 document.addEventListener('contextmenu',e=>{if(SH)e.preventDefault()});
+
+/* ---------- APPLY TRANSLATIONS TO ENTIRE UI ---------- */
+function applyLanguage() {
+  const langObj = LANGS.find(l => l.code === CUR_LANG) || LANGS[0];
+  const tr = T();
+  document.documentElement.lang = langObj.code;
+  document.body.dir = langObj.dir;
+  document.title = tr.title;
+
+  $('curLangFlag').textContent = langObj.flag;
+  $('curLangName').textContent = langObj.name;
+  $('brandTxt').textContent = tr.brand;
+  $('shield').textContent = tr.brand;
+
+  $('nav_calc').textContent = tr.nav[0];
+  $('nav_cur').textContent = tr.nav[1];
+  $('nav_unit').textContent = tr.nav[2];
+  $('nav_work').textContent = tr.nav[3];
+
+  $('sm').textContent = tr.srcM;
+  $('sn').textContent = tr.srcN;
+  if (rates) {
+    fillCur();
+    setSt(...(lastOk || [false, false]));
+  } else {
+    $('cst').textContent = tr.loading;
+  }
+
+  renderUnitCats();
+  fillU(true);
+
+  renderWorkSelect();
+  buildW();
+  $('workNote').textContent = tr.workNote;
+
+  $('updTitle').textContent = tr.updTitle;
+  $('updDesc').textContent = tr.updDesc;
+  $('update-btn').textContent = tr.updBtn;
+  $('notesTitle').textContent = tr.notesTitle;
+  $('nclose').textContent = tr.notesClose;
+
+  $('vTitle').textContent = tr.vTitle;
+  $('lock').textContent = tr.vLock;
+  $('vtFiles').textContent = tr.vtFiles;
+  $('vtSet').textContent = tr.vtSet;
+  $('addb').textContent = tr.vAdd;
+  $('vOrigNote').textContent = tr.vOrigNote;
+  $('vexport').textContent = tr.vExport;
+  $('vclose').textContent = tr.vClose;
+  $('vForceWarn').textContent = tr.vForceWarn;
+  $('vShieldH').textContent = tr.vShieldH;
+  $('vShieldDesc').textContent = tr.vShieldDesc;
+  $('vApkNote').textContent = tr.vApkNote;
+  $('vChgH').textContent = tr.vChgH;
+  $('oc').placeholder = tr.vCurPin;
+  $('nc').placeholder = tr.vNewPin;
+  $('rc').placeholder = tr.vRepPin;
+  $('chg').textContent = tr.vSave;
+  $('vDecH').textContent = tr.vDecH;
+  $('vDecDesc').textContent = tr.vDecDesc;
+  $('dc').placeholder = tr.vDecPin;
+  $('dgo').textContent = tr.vDecBtn;
+  $('vBkH').textContent = tr.vBkH;
+  $('vBkDesc').textContent = tr.vBkDesc;
+  $('bkb').textContent = tr.vBkBtn;
+  $('bc').placeholder = tr.vBkPin;
+  $('rsb').textContent = tr.vRsBtn;
+  $('vHelpNote').textContent = tr.vHelpNote;
+
+  buildCats();
+  if ($('vault').classList.contains('on')) renderFiles();
+  if ($('calc').classList.contains('h')) renderH();
+  if (typeof window.__updateSubModalLang === 'function') window.__updateSubModalLang();
+}
 </script>
 
 <!-- Равзанаи обунаи солонаи 10 сомонӣ ва огоҳии сейф -->
@@ -775,49 +1460,49 @@ document.addEventListener('contextmenu',e=>{if(SH)e.preventDefault()});
 
     <div id="subInfoBox">
       <div style="background:#222228;border-radius:12px;padding:12px;font-size:14px;line-height:1.55;margin-bottom:14px;">
-        <p style="margin:0 0 8px;"><b>1. Маблағи 10 сомонӣ гузаронед (барои 366 рӯз):</b></p>
+        <p style="margin:0 0 8px;"><b id="subStep1Txt">1. Маблағи 10 сомонӣ гузаронед (барои 366 рӯз):</b></p>
 
         <div style="background:#141418;border:1px solid #32323c;border-radius:10px;padding:10px;margin-bottom:10px;">
-          <div style="font-size:13px;color:#d4d4d8;margin-bottom:6px;">
+          <div id="subBanksTxt" style="font-size:13px;color:#d4d4d8;margin-bottom:6px;">
             Бонкҳо: <b>Душанбе Сити</b>, <b>Алиф</b>, <b>Эсхата</b>
           </div>
-          <div style="font-size:13px;color:#d4d4d8;margin-bottom:8px;">
+          <div id="subOwnerTxt" style="font-size:13px;color:#d4d4d8;margin-bottom:8px;">
             Ба номи: <b>Сироҷиддин Н.С.</b>
           </div>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:#0e0e12;border:1px dashed #3f3f46;border-radius:8px;padding:7px 10px;margin-bottom:8px;">
-            <span style="font-size:15px;font-weight:700;letter-spacing:0.5px;">Ҳисоб: <code id="payAccNum">100000580</code></span>
+            <span style="font-size:15px;font-weight:700;letter-spacing:0.5px;"><span id="subAccLbl">Ҳисоб:</span> <code id="payAccNum">100000580</code></span>
             <button id="copyAccBtn" data-copy="100000580" type="button" style="background:#27272a;color:#fff;border:0;border-radius:7px;padding:5px 10px;font-size:12px;cursor:pointer;">
               Нусха
             </button>
           </div>
 
-          <div style="font-size:12px;color:#a1a1aa;margin-bottom:6px;">
+          <div id="subForeignTxt" style="font-size:12px;color:#a1a1aa;margin-bottom:6px;">
             Барои хориҷиён / кортҳои Visa:
           </div>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:#0e0e12;border:1px dashed #3f3f46;border-radius:8px;padding:7px 10px;margin-bottom:6px;">
-            <span style="font-size:13px;font-weight:700;letter-spacing:0.3px;">Visa (сомонӣ): <code id="payVisaTjs">4439200020243860</code></span>
+            <span style="font-size:13px;font-weight:700;letter-spacing:0.3px;"><span id="subVisaTjsLbl">Visa (сомонӣ):</span> <code id="payVisaTjs">4439200020243860</code></span>
             <button data-copy="4439200020243860" type="button" style="background:#27272a;color:#fff;border:0;border-radius:7px;padding:5px 10px;font-size:12px;cursor:pointer;flex:none;">
               Нусха
             </button>
           </div>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:#0e0e12;border:1px dashed #3f3f46;border-radius:8px;padding:7px 10px;">
-            <span style="font-size:13px;font-weight:700;letter-spacing:0.3px;">Visa ($ доллар): <code id="payVisaUsd">4439200025900944</code></span>
+            <span style="font-size:13px;font-weight:700;letter-spacing:0.3px;"><span id="subVisaUsdLbl">Visa ($ доллар):</span> <code id="payVisaUsd">4439200025900944</code></span>
             <button data-copy="4439200025900944" type="button" style="background:#27272a;color:#fff;border:0;border-radius:7px;padding:5px 10px;font-size:12px;cursor:pointer;flex:none;">
               Нусха
             </button>
           </div>
         </div>
 
-        <p style="margin:0 0 8px;"><b>2. Чекро ба мо равон кунед (як тугмаро пахш кунед):</b></p>
+        <p style="margin:0 0 8px;"><b id="subStep2Txt">2. Чекро ба мо равон кунед (як тугмаро пахш кунед):</b></p>
         <div style="display:flex;flex-direction:column;gap:8px;">
           <a id="waPayLink" href="https://wa.me/992100000580?text=%D0%A1%D0%B0%D0%BB%D0%BE%D0%BC%21%2010%20%D1%81%D0%BE%D0%BC%D0%BE%D0%BD%D3%93%20%D0%B1%D0%B0%20%D2%B3%D0%B8%D1%81%D0%BE%D0%B1%D0%B8%20100000580%20%D0%B3%D1%83%D0%B7%D0%B0%D1%80%D0%BE%D0%BD%D0%B8%D0%B4%D0%B0%D0%BC%2C%20%D1%87%D0%B5%D0%BA%D1%80%D0%BE%20%D0%BC%D0%B5%D1%84%D0%B8%D1%80%D0%B8%D1%81%D1%82%D0%B0%D0%BC%20%D0%B1%D0%B0%D1%80%D0%BE%D0%B8%20%D1%84%D0%B0%D1%8A%D0%BE%D0%BB%D1%81%D0%BE%D0%B7%D0%B8%D0%B8%20%D1%81%D0%B5%D0%B9%D1%84%20(366%20%D1%80%D3%AF%D0%B7)." target="_blank" rel="noopener noreferrer"
              style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;background:#16a34a;color:#fff;text-decoration:none;font-weight:700;">
-            <span>Фиристодани чек ба WhatsApp</span>
+            <span id="subWaTxt">Фиристодани чек ба WhatsApp</span>
           </a>
 
           <a id="tgPayLink" href="https://t.me/Sirojiddin_Naqimov?text=%D0%A1%D0%B0%D0%BB%D0%BE%D0%BC%21%2010%20%D1%81%D0%BE%D0%BC%D0%BE%D0%BD%D3%93%20%D0%B1%D0%B0%20%D2%B3%D0%B8%D1%81%D0%BE%D0%B1%D0%B8%20100000580%20%D0%B3%D1%83%D0%B7%D0%B0%D1%80%D0%BE%D0%BD%D0%B8%D0%B4%D0%B0%D0%BC%2C%20%D1%87%D0%B5%D0%BA%D1%80%D0%BE%20%D0%BC%D0%B5%D1%84%D0%B8%D1%80%D0%B8%D1%81%D1%82%D0%B0%D0%BC%20%D0%B1%D0%B0%D1%80%D0%BE%D0%B8%20%D1%84%D0%B0%D1%8A%D0%BE%D0%BB%D1%81%D0%BE%D0%B7%D0%B8%D0%B8%20%D1%81%D0%B5%D0%B9%D1%84%20(366%20%D1%80%D3%AF%D0%B7)." target="_blank" rel="noopener noreferrer"
              style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;background:#0284c7;color:#fff;text-decoration:none;font-weight:700;">
-            <span>Фиристодани чек ба Telegram</span>
+            <span id="subTgTxt">Фиристодани чек ба Telegram</span>
           </a>
         </div>
       </div>
@@ -826,7 +1511,7 @@ document.addEventListener('contextmenu',e=>{if(SH)e.preventDefault()});
     <div id="subLogsBox" style="display:none;background:#121215;border:1px solid #27272a;border-radius:10px;padding:10px;font-size:12px;max-height:110px;overflow:auto;margin-bottom:12px;"></div>
 
     <div id="subCodeForm">
-      <label style="display:block;font-size:13px;color:#d4d4d8;margin-bottom:6px;">Рамзи тасдиқи 366-рӯзаро ворид кунед:</label>
+      <label id="subCodeLbl" style="display:block;font-size:13px;color:#d4d4d8;margin-bottom:6px;">Рамзи тасдиқи 366-рӯзаро ворид кунед:</label>
       <input id="subCodeInput" type="text" placeholder="Масалан: Q8M4-K2V9-5W1L" style="width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid #3f3f46;background:#09090b;color:#fff;margin-bottom:10px;">
       <button id="subActivateBtn" type="button" style="width:100%;padding:11px;border:0;border-radius:10px;background:#f97316;color:#000;font-weight:700;cursor:pointer;">
         Тасдиқ ва фаъолсозӣ (1 дақиқа)
@@ -834,9 +1519,9 @@ document.addEventListener('contextmenu',e=>{if(SH)e.preventDefault()});
     </div>
 
     <div id="subWaitBox" style="display:none;text-align:center;padding:14px 8px;background:#1f2937;border-radius:12px;margin-top:10px;">
-      <div style="font-size:15px;font-weight:700;margin-bottom:6px;">Дар ҳоли фаъолсозӣ...</div>
+      <div id="subWaitTitle" style="font-size:15px;font-weight:700;margin-bottom:6px;">Дар ҳоли фаъолсозӣ...</div>
       <div id="subCountdown" style="font-size:22px;font-weight:800;color:#fb923c;">60 сония</div>
-      <div style="font-size:12px;color:#d1d5db;margin-top:4px;">Сейф пас аз 1 дақиқа барои 366 рӯз фаъол мешавад.</div>
+      <div id="subWaitDesc" style="font-size:12px;color:#d1d5db;margin-top:4px;">Сейф пас аз 1 дақиқа барои 366 рӯз фаъол мешавад.</div>
     </div>
 
     <div id="subMsg" style="margin-top:10px;font-size:13px;min-height:18px;color:#fbbf24;"></div>
@@ -876,6 +1561,29 @@ document.addEventListener('contextmenu',e=>{if(SH)e.preventDefault()});
 
   let defaultInfoHtml = '';
   let activeTimer = null;
+
+  window.__updateSubModalLang = function () {
+    const tr = T();
+    if ($('subModalTitle')) $('subModalTitle').textContent = tr.subTitle;
+    if ($('subStep1Txt')) $('subStep1Txt').textContent = tr.subStep1;
+    if ($('subBanksTxt')) $('subBanksTxt').innerHTML = tr.subBanks;
+    if ($('subOwnerTxt')) $('subOwnerTxt').innerHTML = tr.subOwner;
+    if ($('subAccLbl')) $('subAccLbl').textContent = tr.subAcc;
+    if ($('subForeignTxt')) $('subForeignTxt').textContent = tr.subForeign;
+    if ($('subVisaTjsLbl')) $('subVisaTjsLbl').textContent = tr.subVisaTjs;
+    if ($('subVisaUsdLbl')) $('subVisaUsdLbl').textContent = tr.subVisaUsd;
+    document.querySelectorAll('#subModal [data-copy]').forEach(b => b.textContent = tr.subCopy);
+    if ($('subStep2Txt')) $('subStep2Txt').textContent = tr.subStep2;
+    if ($('subWaTxt')) $('subWaTxt').textContent = tr.subWa;
+    if ($('subTgTxt')) $('subTgTxt').textContent = tr.subTg;
+    if ($('subCodeLbl')) $('subCodeLbl').textContent = tr.subCodeLbl;
+    if ($('subCodeInput')) $('subCodeInput').placeholder = tr.subCodePh;
+    if ($('subActivateBtn')) $('subActivateBtn').textContent = tr.subActBtn;
+    if ($('subWaitTitle')) $('subWaitTitle').textContent = tr.subWaitTitle;
+    if ($('subWaitDesc')) $('subWaitDesc').textContent = tr.subWaitDesc;
+    const infoBox = document.getElementById('subInfoBox');
+    if (infoBox) defaultInfoHtml = infoBox.innerHTML;
+  };
 
   function mixHash(str) {
     let h1 = 0x811c9dc5;
@@ -947,7 +1655,7 @@ document.addEventListener('contextmenu',e=>{if(SH)e.preventDefault()});
     data.visitLogs = Array.isArray(data.visitLogs) ? data.visitLogs : [];
     data.visitLogs.unshift({
       at: new Date().toLocaleString('tg-TJ'),
-      note: label || 'Вуруд ба сейф'
+      note: label || 'Vault opened'
     });
     if (data.visitLogs.length > 50) data.visitLogs.length = 50;
     saveSub(data);
@@ -983,9 +1691,7 @@ document.addEventListener('contextmenu',e=>{if(SH)e.preventDefault()});
     const msg = document.getElementById('subMsg');
     if (!modal || !infoBox) return;
 
-    if (!defaultInfoHtml) {
-      defaultInfoHtml = infoBox.innerHTML;
-    }
+    window.__updateSubModalLang();
 
     msg.textContent = '';
     logsBox.style.display = 'none';
@@ -993,26 +1699,25 @@ document.addEventListener('contextmenu',e=>{if(SH)e.preventDefault()});
     if (mode === 'reminder' && statusInfo) {
       const d = statusInfo.daysLeft;
       title.textContent = d > 0
-        ? `Огоҳӣ: ${d} рӯзи дигар мондааст`
-        : `Огоҳӣ: мӯҳлати 366 рӯз ба охир расид (рӯзи ${366 + (statusInfo.overdueDays || 1)})`;
+        ? `${d} days left`
+        : `366 days expired`;
 
       const noteHtml = d > 0
         ? `<div style="background:#2a2112;border:1px solid #854d0e;border-radius:10px;padding:10px;margin-bottom:10px;font-size:13px;line-height:1.5;">
-             <b>${d} рӯзи дигар мондааст!</b> Пешпардохт кунед (<b>10 сомонӣ</b>), то сейф аз кор набарояд ва 366 рӯзи дигар зам шавад.
+             <b>${d} days left!</b> Renew now (<b>10 TJS</b>) to add +366 days.
            </div>`
         : `<div style="background:#2a1414;border:1px solid #991b1b;border-radius:10px;padding:10px;margin-bottom:10px;font-size:13px;line-height:1.5;">
-             Мӯҳлати 366 рӯз тамом шуд. <b>Маълумоти шумо безарар ва баста мемонад</b>, тамошои файлҳо кор мекунад, аммо <b>баровардан (экспорт)</b> пас аз пардохти 10 сомонӣ фаъол мешавад.
+             Subscription expired. Viewing works, export unlocks after 10 TJS renewal.
            </div>`;
 
       infoBox.innerHTML = noteHtml + defaultInfoHtml;
 
       if (Array.isArray(statusInfo.data.visitLogs) && statusInfo.data.visitLogs.length) {
         logsBox.style.display = 'block';
-        logsBox.innerHTML = '<b>Вақтҳои даромадан ба сейф:</b><br>' +
-          statusInfo.data.visitLogs.slice(0, 8).map(v => `• ${v.at} — ${v.note}`).join('<br>');
+        logsBox.innerHTML = statusInfo.data.visitLogs.slice(0, 8).map(v => `• ${v.at} — ${v.note}`).join('<br>');
       }
     } else {
-      title.textContent = 'Обунаи солонаи Сейф — 10 сомонӣ';
+      title.textContent = T().subTitle;
       infoBox.innerHTML = defaultInfoHtml;
     }
 
@@ -1023,26 +1728,21 @@ document.addEventListener('contextmenu',e=>{if(SH)e.preventDefault()});
     const st = getSubStatus();
     const canExport = (st.state === 'active' || st.state === 'expiring_soon') && !st.data.clockTampered;
 
-    document.querySelectorAll('button, a').forEach(el => {
-      if (el.closest('#subModal')) return;
-      const txt = (el.textContent || '').trim();
-      if (/бровардан|экспорт|export|download/i.test(txt)) {
-        if (!canExport) {
-          el.dataset.lockedBySub = '1';
-          el.style.opacity = '0.45';
-          el.title = 'Барои баровардани файл обунаи 10-сомонаро фаъол кунед';
-        } else if (el.dataset.lockedBySub === '1') {
-          delete el.dataset.lockedBySub;
-          el.style.opacity = '';
-          el.title = '';
-        }
+    const btn = $('vexport');
+    if (btn) {
+      if (!canExport) {
+        btn.dataset.lockedBySub = '1';
+        btn.style.opacity = '0.45';
+      } else {
+        delete btn.dataset.lockedBySub;
+        btn.style.opacity = '';
       }
-    });
+    }
   }
 
   window.__onVaultPinUnlocked = function (pin, id) {
     const st = getSubStatus();
-    recordVaultVisit('Сейф кушода шуд (' + (id === 'd' ? 'қалбакӣ' : 'аслӣ') + ')');
+    recordVaultVisit('Vault (' + id + ')');
     applyVaultRestrictions();
     if (st.state === 'expiring_soon' || (st.state === 'expired' && st.overdueDays === 1)) {
       setTimeout(() => openSubModal('reminder', getSubStatus()), 250);
@@ -1058,8 +1758,8 @@ document.addEventListener('contextmenu',e=>{if(SH)e.preventDefault()});
     if (target.dataset.copy) {
       const val = target.dataset.copy;
       navigator.clipboard?.writeText(val).catch(() => {});
-      target.textContent = 'Нусха шуд ✓';
-      setTimeout(() => { target.textContent = 'Нусха'; }, 1500);
+      target.textContent = T().subCopied;
+      setTimeout(() => { target.textContent = T().subCopy; }, 1500);
       return;
     }
 
@@ -1085,12 +1785,12 @@ document.addEventListener('contextmenu',e=>{if(SH)e.preventDefault()});
 
       const usedCodes = loadUsedCodes();
       if (usedCodes.has(code)) {
-        msg.textContent = 'Ин рамз аллакай истифода шудааст. Барои гирифтани рамзи нав 10 сомонӣ гузаронида, чекро фиристед.';
+        msg.textContent = 'Code already used.';
         return;
       }
 
       if (!isValidSecretCode(code)) {
-        msg.textContent = 'Рамз нодуруст аст. Чекро ба WhatsApp/Telegram фиристода, рамзи дуруст гиред.';
+        msg.textContent = 'Invalid code.';
         return;
       }
 
@@ -1100,11 +1800,11 @@ document.addEventListener('contextmenu',e=>{if(SH)e.preventDefault()});
       waitBox.style.display = 'block';
 
       let sec = 60;
-      countdownEl.textContent = sec + ' сония';
+      countdownEl.textContent = sec + ' ' + T().subSec;
 
       activeTimer = setInterval(() => {
         sec -= 1;
-        countdownEl.textContent = sec + ' сония';
+        countdownEl.textContent = sec + ' ' + T().subSec;
         if (sec <= 0) {
           clearInterval(activeTimer);
           activeTimer = null;
@@ -1119,7 +1819,7 @@ document.addEventListener('contextmenu',e=>{if(SH)e.preventDefault()});
           current.visitLogs = current.visitLogs || [];
           current.visitLogs.unshift({
             at: new Date().toLocaleString('tg-TJ'),
-            note: 'Обунаи 366-рӯза бо рамзи яккарата фаъол шуд'
+            note: '366 days activated'
           });
           saveSub(current);
 
@@ -1133,25 +1833,19 @@ document.addEventListener('contextmenu',e=>{if(SH)e.preventDefault()});
       return;
     }
 
-    if (!target.closest('#subModal')) {
-      const txt = (target.textContent || '').trim();
-      if (/бровардан|экспорт|export/i.test(txt)) {
-        const st = getSubStatus();
-        const canExport = (st.state === 'active' || st.state === 'expiring_soon') && !st.data.clockTampered;
-        if (!canExport) {
-          e.preventDefault();
-          e.stopPropagation();
-          openSubModal('paywall', st);
-        }
+    if (target.id === 'vexport') {
+      const st = getSubStatus();
+      const canExport = (st.state === 'active' || st.state === 'expiring_soon') && !st.data.clockTampered;
+      if (!canExport) {
+        e.preventDefault();
+        e.stopPropagation();
+        openSubModal('paywall', st);
       }
     }
   }, true);
 
   window.addEventListener('DOMContentLoaded', () => {
-    const infoBox = document.getElementById('subInfoBox');
-    if (infoBox && !defaultInfoHtml) {
-      defaultInfoHtml = infoBox.innerHTML;
-    }
+    applyLanguage();
     const st = getSubStatus();
     applyVaultRestrictions();
     if (st.state === 'expiring_soon') {
